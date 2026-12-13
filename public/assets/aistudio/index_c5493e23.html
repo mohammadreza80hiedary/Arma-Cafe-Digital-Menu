@@ -1,0 +1,3620 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1BA9AA" />
+  <title>کافه آرما — منوی دیجیتال اختصاصی</title>
+  <meta name="description" content="منوی دیجیتال کافه آرما — شاهین‌شهر، سعدی شمالی، خیابان خواجه عبدالله انصاری" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --arma-turq: #20B2B2;
+      --arma-turq-deep: #148A8C;
+      --arma-turq-soft: #E6F6F6;
+      --arma-turq-mist: #F1FAFA;
+
+      --arma-petrol: #0B4B52;
+      --arma-petrol-dark: #07353A;
+
+      --bg-canvas: #F3F8F8;
+      --bg-surface: #FFFFFF;
+      --bg-sticky: rgba(243, 248, 248, 0.94);
+
+      --text-main: #102C30;
+      --text-body: #486367;
+      --text-muted: #708B8F;
+
+      --border-hairline: rgba(11, 75, 82, 0.13);
+      --border-turq: rgba(32, 178, 178, 0.42);
+
+      --danger: #C53030;
+      --danger-soft: #FDEEEE;
+      --success: #16794C;
+      --success-soft: #E8F8F0;
+      --warn: #A36210;
+      --warn-soft: #FFF6E6;
+
+      --shadow-soft: 0 8px 24px rgba(11, 75, 82, 0.07);
+      --shadow-hover: 0 14px 32px rgba(11, 75, 82, 0.14);
+      --shadow-modal: 0 24px 60px rgba(7, 53, 58, 0.28);
+
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 28px; }
+    }
+
+    /* ============================================================
+       نمایش منوی مشتریان
+       ============================================================ */
+    #customerView { display: block; }
+    #customerView.hidden { display: none; }
+
+    .hero {
+      position: relative;
+      background: linear-gradient(155deg, #25BBBB 0%, #1AA0A2 48%, #0C5C64 100%);
+      color: #FFFFFF;
+      padding: 20px 0 0;
+      overflow: clip;
+      box-shadow: 0 10px 30px rgba(11, 75, 82, 0.16);
+    }
+
+    .hero-frame {
+      position: absolute;
+      inset: 12px 12px 48px 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      border-radius: 22px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-corner {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      color: #FFFFFF;
+      opacity: 0.78;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @media (min-width: 640px) {
+      .hero-corner { width: 124px; height: 124px; }
+    }
+
+    .hero-corner.tl { top: 8px; left: 8px; }
+    .hero-corner.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .hero-corner.bl { bottom: 44px; left: 8px; transform: scaleY(-1); }
+    .hero-corner.br { bottom: 44px; right: 8px; transform: scale(-1, -1); }
+
+    .top-bar {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .top-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(7, 53, 58, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .top-chip:hover {
+      background: rgba(7, 53, 58, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      padding: 6px 0 34px;
+    }
+
+    .hero-emblem-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-emblem-row { gap: 26px; }
+    }
+
+    .hero-boteh-side {
+      width: 58px;
+      height: 78px;
+      color: #FFFFFF;
+      opacity: 0.88;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(7, 53, 58, 0.22));
+    }
+
+    @media (min-width: 640px) {
+      .hero-boteh-side { width: 82px; height: 110px; }
+    }
+
+    .hero-boteh-side.mirror { transform: scaleX(-1); }
+
+    .arma-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 18px 26px;
+      border-radius: 22px;
+      background: rgba(7, 53, 58, 0.22);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 14px 36px rgba(7, 53, 58, 0.22);
+    }
+
+    .emblem-line {
+      width: 2px;
+      height: 72px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 2px;
+    }
+
+    .arma-name-fa {
+      font-size: clamp(2rem, 5.5vw, 2.95rem);
+      font-weight: 900;
+      line-height: 1.18;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .arma-sub-fa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: #DFF9F9;
+    }
+
+    .arma-sub-fa .rule {
+      width: 22px;
+      height: 1.5px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-motto {
+      margin-top: 18px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      opacity: 0.95;
+    }
+
+    .hero-stats {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .hero-stat-pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(7, 53, 58, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .hero-ornament-band {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 40px;
+      background: rgba(7, 53, 58, 0.26);
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .hero-ornament-band svg { width: 100%; height: 100%; display: block; }
+
+    .persian-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px auto 14px;
+    }
+
+    .persian-divider svg { width: 100%; max-width: 360px; height: 44px; display: block; }
+
+    .featured-section { margin-top: 24px; }
+
+    .section-top-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-fa {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--arma-turq-deep);
+      margin-bottom: 2px;
+    }
+
+    .section-heading {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--arma-petrol);
+    }
+
+    .subtle-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .featured-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+    }
+
+    .featured-track::-webkit-scrollbar { display: none; }
+
+    .featured-card {
+      position: relative;
+      flex: 0 0 224px;
+      height: 260px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      scroll-snap-align: start;
+      cursor: pointer;
+      background: var(--arma-petrol-dark);
+      border: 1.5px solid var(--border-turq);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+    }
+
+    .featured-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .featured-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s var(--ease); }
+    .featured-card:hover img { transform: scale(1.07); }
+
+    .featured-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 53, 58, 0.14) 0%, rgba(7, 53, 58, 0.28) 46%, rgba(7, 53, 58, 0.93) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      color: #FFFFFF;
+    }
+
+    .featured-tag {
+      align-self: flex-start;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--arma-petrol);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .featured-sub { font-size: 0.74rem; color: #B4F2F2; display: block; margin-bottom: 1px; }
+    .featured-name { font-size: 1.08rem; font-weight: 800; color: #FFFFFF; }
+
+    .featured-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.93rem;
+      font-weight: 800;
+    }
+
+    .featured-bottom small { font-size: 0.7rem; font-weight: 400; opacity: 0.88; margin-right: 3px; }
+
+    .sommelier-bar {
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-turq);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), border-color 0.25s ease;
+    }
+
+    .sommelier-bar:hover { transform: translateY(-2px); border-color: var(--arma-turq); }
+    .sommelier-left { display: flex; align-items: center; gap: 13px; }
+
+    .sommelier-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--arma-turq-soft);
+      border: 1px solid var(--border-turq);
+      color: var(--arma-petrol);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sommelier-title { font-size: 0.92rem; font-weight: 800; color: var(--arma-petrol); }
+    .sommelier-sub { font-size: 0.78rem; color: var(--text-body); margin-top: 1px; }
+
+    .sommelier-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--arma-petrol);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin-top: 22px;
+      padding: 12px 0;
+      background: var(--bg-sticky);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1.5px solid var(--border-turq);
+    }
+
+    .sticky-layout { display: flex; flex-direction: column; gap: 10px; }
+
+    @media (min-width: 768px) {
+      .sticky-layout { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    .cat-nav { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+    .cat-nav::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-body);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .cat-pill:hover { border-color: var(--arma-turq); color: var(--arma-petrol); }
+
+    .cat-pill.active {
+      background: var(--arma-turq);
+      border-color: var(--arma-turq);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(32, 178, 178, 0.3);
+    }
+
+    .cat-count {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--arma-turq-soft);
+      color: var(--arma-petrol);
+    }
+
+    .cat-pill.active .cat-count { background: rgba(255, 255, 255, 0.26); color: #FFFFFF; }
+
+    .search-box { position: relative; width: 100%; }
+
+    @media (min-width: 768px) {
+      .search-box { width: 265px; flex-shrink: 0; }
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 38px 9px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.83rem;
+      outline: none;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .search-box input::placeholder { color: var(--text-muted); }
+    .search-box input:focus { border-color: var(--arma-turq); box-shadow: 0 0 0 3px rgba(32, 178, 178, 0.16); }
+
+    .search-icon {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: var(--arma-turq-soft);
+      color: var(--arma-petrol);
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.show { display: inline-flex; }
+
+    .menu-section { padding-top: 28px; }
+    .cat-header { display: flex; align-items: center; gap: 13px; margin-bottom: 16px; }
+
+    .cat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-turq);
+      color: var(--arma-petrol);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(11, 75, 82, 0.06);
+    }
+
+    .cat-line {
+      height: 1.5px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent 0%, rgba(32, 178, 178, 0.38) 100%);
+      display: none;
+    }
+
+    @media (min-width: 640px) { .cat-line { display: block; } }
+
+    .cat-badge-count {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-turq);
+      color: var(--arma-petrol);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+
+    @media (min-width: 720px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    }
+
+    .dish-card {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .dish-card:hover { transform: translateY(-3px); border-color: var(--arma-turq); box-shadow: var(--shadow-hover); }
+    .dish-card.unavailable { opacity: 0.68; background: #F6F9F9; }
+    .dish-card.unavailable .dish-thumb img { filter: grayscale(0.75); }
+
+    .card-boteh-mark {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 30px;
+      height: 30px;
+      opacity: 0.72;
+      pointer-events: none;
+      transition: transform 0.3s var(--ease), opacity 0.3s ease;
+    }
+
+    .dish-card:hover .card-boteh-mark { opacity: 1; transform: scale(1.08) rotate(-6deg); }
+
+    .dish-thumb {
+      position: relative;
+      width: 106px;
+      min-width: 106px;
+      height: 112px;
+      border-radius: 15px;
+      overflow: hidden;
+      background: var(--arma-turq-soft);
+      border: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .dish-thumb { width: 116px; min-width: 116px; height: 120px; }
+    }
+
+    .dish-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s var(--ease); }
+    .dish-card:hover .dish-thumb img { transform: scale(1.08); }
+
+    .dish-tag {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 2;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      background: rgba(11, 75, 82, 0.9);
+      color: #FFFFFF;
+    }
+
+    .dish-tag.soldout { background: rgba(154, 42, 42, 0.92); }
+
+    .dish-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2px 0;
+    }
+
+    .dish-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--arma-petrol-dark);
+      line-height: 1.35;
+      padding-left: 34px;
+    }
+
+    .dish-desc {
+      font-size: 0.79rem;
+      color: var(--text-body);
+      line-height: 1.6;
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .dish-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-hairline);
+    }
+
+    .price-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--arma-turq-mist);
+      border: 1px solid var(--border-turq);
+    }
+
+    .price-pill.soldout-pill {
+      background: #FDEEEE;
+      border-color: rgba(169, 46, 46, 0.3);
+      color: #9A2A2A;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 12px;
+    }
+
+    .price-num { font-size: 1.05rem; font-weight: 800; color: var(--arma-petrol); }
+    .price-unit { font-size: 0.68rem; font-weight: 500; color: var(--text-body); }
+
+    .detail-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--arma-turq-deep);
+      transition: transform 0.2s ease;
+    }
+
+    .dish-card:hover .detail-link { transform: translateX(-3px); }
+
+    .letter-section { margin-top: 38px; }
+
+    .letter-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-turq);
+      border-radius: var(--radius-xl);
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .letter-corner {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      color: var(--arma-turq-deep);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .letter-corner.tl { top: 6px; left: 6px; }
+    .letter-corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .letter-corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .letter-corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+    .letter-badge {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--arma-turq-soft);
+      border: 1px solid var(--border-turq);
+      color: var(--arma-petrol);
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .letter-body { position: relative; z-index: 2; max-width: 580px; margin: 0 auto; font-size: 0.95rem; line-height: 2.05; color: var(--text-main); }
+
+    .letter-sign {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 18px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: var(--arma-petrol);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .footer-card {
+      position: relative;
+      margin-top: 24px;
+      margin-bottom: 42px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: linear-gradient(150deg, var(--arma-petrol) 0%, var(--arma-petrol-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .footer-inner { padding: 28px 24px 24px; position: relative; z-index: 2; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; }
+
+    @media (min-width: 720px) { .footer-grid { grid-template-columns: 1.3fr 1fr; } }
+
+    .footer-brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+
+    .footer-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--arma-turq);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .footer-addr { font-size: 0.9rem; color: rgba(255, 255, 255, 0.9); line-height: 1.9; }
+    .footer-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      flex: 1 1 auto;
+      transition: transform 0.2s ease;
+    }
+
+    .footer-btn:hover { transform: translateY(-2px); }
+    .btn-turq { background: var(--arma-turq); color: #FFFFFF; }
+    .btn-white { background: #FFFFFF; color: var(--arma-petrol-dark); }
+    .btn-outline { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.3); }
+
+    .footer-bottom {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.77rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 20px;
+      left: 18px;
+      z-index: 45;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-turq);
+      background: var(--bg-surface);
+      color: var(--arma-petrol);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-hover);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: all 0.28s var(--ease);
+    }
+
+    .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    .empty-box {
+      text-align: center;
+      padding: 44px 18px;
+      margin-top: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1.5px dashed var(--border-turq);
+    }
+
+    /* ============================================================
+       نمای داشبورد مدیریت (فعال روی مسیر /dashboard یا /admin یا #dashboard)
+       ============================================================ */
+    #dashboardView { display: none; min-height: 100vh; }
+    #dashboardView.active { display: block; }
+
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(155deg, #22B5B5 0%, #138589 48%, #07353A 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-surface);
+      border-radius: 26px;
+      padding: 30px 24px 26px;
+      box-shadow: 0 26px 64px rgba(7, 53, 58, 0.35);
+      text-align: center;
+    }
+
+    .login-emblem {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, var(--arma-turq) 0%, var(--arma-petrol) 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-emblem svg { width: 36px; height: 46px; }
+    .login-title { font-size: 1.32rem; font-weight: 900; color: var(--arma-petrol-dark); }
+    .login-sub { font-size: 0.82rem; color: var(--text-body); margin-top: 4px; margin-bottom: 18px; }
+
+    .dash-shell { display: none; padding-bottom: 54px; }
+    .dash-shell.visible { display: block; }
+
+    .dash-header {
+      background: linear-gradient(145deg, var(--arma-petrol) 0%, var(--arma-petrol-dark) 100%);
+      color: #FFFFFF;
+      padding: 16px 0;
+      box-shadow: 0 8px 24px rgba(7, 53, 58, 0.18);
+    }
+
+    .dash-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dash-brand { display: flex; align-items: center; gap: 12px; }
+
+    .dash-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--arma-turq);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .dash-title { font-size: 1.05rem; font-weight: 900; }
+    .dash-sub { font-size: 0.75rem; color: #A6ECEC; }
+
+    .dash-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .dash-hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .dash-hdr-btn.turq { background: var(--arma-turq); border-color: var(--arma-turq); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 720px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+    .stat-val { font-size: 1.5rem; font-weight: 900; color: var(--arma-petrol-dark); line-height: 1.3; margin-top: 2px; }
+    .stat-val.green { color: var(--success); }
+    .stat-val.red { color: var(--danger); }
+
+    .dash-tabs { display: flex; gap: 8px; margin-top: 20px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+    .dash-tabs::-webkit-scrollbar { display: none; }
+
+    .dash-tab {
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-body);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .dash-tab.active { background: var(--arma-petrol); border-color: var(--arma-petrol); color: #FFFFFF; }
+
+    .dash-panel { display: none; margin-top: 18px; }
+    .dash-panel.active { display: block; }
+
+    .toolbar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .cat-filter-row { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .cat-filter-row::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--text-body);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-chip.active { background: var(--arma-turq); border-color: var(--arma-turq); color: #FFFFFF; }
+
+    .dash-items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 13px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 820px) { .dash-items-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .dash-item-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 13px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dash-item-card.is-off { background: #F9FBFB; border-style: dashed; }
+
+    .item-card-top { display: flex; gap: 12px; align-items: flex-start; }
+
+    .dash-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--arma-turq-soft);
+      border: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .dash-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dash-item-card.is-off .dash-thumb img { filter: grayscale(0.8); opacity: 0.7; }
+
+    .item-meta-col { flex: 1; min-width: 0; }
+    .item-name-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .item-name-line h3 { font-size: 0.98rem; font-weight: 800; color: var(--arma-petrol-dark); }
+
+    .mini-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      background: var(--arma-turq-soft);
+      color: var(--arma-petrol);
+    }
+
+    .mini-pill.star { background: var(--warn-soft); color: var(--warn); }
+    .mini-pill.off { background: var(--danger-soft); color: var(--danger); }
+
+    .item-sub-text {
+      font-size: 0.77rem;
+      color: var(--text-body);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-hairline);
+    }
+
+    .quick-price-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--arma-turq-mist);
+      border: 1px solid var(--border-turq);
+      border-radius: 11px;
+      padding: 4px 8px;
+    }
+
+    .quick-price-input {
+      width: 68px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--arma-petrol-dark);
+      text-align: center;
+      outline: none;
+    }
+
+    .quick-price-save {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: none;
+      background: var(--arma-turq);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-controls { display: flex; align-items: center; gap: 7px; }
+
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-body);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: #CBD5D7;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s var(--ease);
+    }
+
+    .switch.on { background: var(--arma-turq); }
+    .switch.on::after { transform: translateX(-18px); }
+
+    .cat-list-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+    @media (min-width: 720px) { .cat-list-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .cat-admin-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cat-admin-left { display: flex; align-items: center; gap: 12px; }
+    .cat-icon-preview {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--arma-turq-soft);
+      border: 1px solid var(--border-turq);
+      color: var(--arma-petrol);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .field-group { text-align: right; margin-bottom: 14px; }
+    .field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--arma-petrol-dark); margin-bottom: 5px; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-hairline);
+      background: #FAFCFC;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--arma-turq);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(32, 178, 178, 0.16);
+    }
+
+    .textarea { resize: vertical; min-height: 82px; line-height: 1.7; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 13px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s var(--ease), opacity 0.18s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--arma-turq) 0%, var(--arma-turq-deep) 100%); color: #FFFFFF; }
+    .btn-soft { background: var(--arma-turq-soft); color: var(--arma-petrol); border: 1px solid var(--border-turq); }
+    .btn-outline { background: #FFFFFF; color: var(--arma-petrol); border: 1.5px solid var(--border-hairline); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(197, 48, 48, 0.22); }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 10px; }
+    .btn-full { width: 100%; }
+
+    .login-error {
+      display: none;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* مودال‌ها */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(7, 53, 58, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) { .modal-overlay { align-items: center; padding: 20px; } }
+    .modal-overlay.open { display: flex; animation: fadeIn 0.22s ease; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 490px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      box-shadow: var(--shadow-modal);
+      animation: slideUp 0.3s var(--ease);
+    }
+
+    @media (min-width: 640px) { .modal-sheet { border-radius: 26px; } }
+    @keyframes slideUp { from { transform: translateY(34px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .modal-photo-box { position: relative; width: 100%; height: 245px; background: var(--arma-turq-soft); overflow: hidden; }
+    .modal-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-photo-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 53, 58, 0.28) 0%, transparent 45%, rgba(255, 255, 255, 0.96) 100%); }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      z-index: 4;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(7, 53, 58, 0.72);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-cat-tag {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      z-index: 4;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--arma-petrol);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .modal-content { padding: 4px 22px 26px; }
+    .modal-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .modal-name-fa { font-size: 1.42rem; font-weight: 900; color: var(--arma-petrol-dark); line-height: 1.3; }
+    .modal-sub-fa { font-size: 0.82rem; font-weight: 600; color: var(--arma-turq-deep); margin-top: 2px; }
+
+    .modal-price {
+      text-align: center;
+      padding: 6px 14px;
+      border-radius: 14px;
+      background: var(--arma-turq-soft);
+      border: 1px solid var(--border-turq);
+      flex-shrink: 0;
+    }
+
+    .modal-price strong { display: block; font-size: 1.18rem; font-weight: 900; color: var(--arma-petrol); line-height: 1.15; }
+    .modal-price span { font-size: 0.68rem; color: var(--text-body); }
+    .modal-desc { margin-top: 12px; font-size: 0.9rem; color: var(--text-body); line-height: 1.85; }
+
+    .sensory-panel {
+      margin-top: 16px;
+      padding: 15px;
+      border-radius: 16px;
+      background: var(--arma-turq-mist);
+      border: 1px solid var(--border-hairline);
+      display: grid;
+      gap: 11px;
+    }
+
+    .sensory-row { display: grid; grid-template-columns: 88px 1fr 58px; align-items: center; gap: 10px; font-size: 0.8rem; }
+    .sensory-label { color: var(--arma-petrol); font-weight: 700; }
+    .sensory-bar { height: 7px; border-radius: 999px; background: rgba(11, 75, 82, 0.12); overflow: hidden; }
+    .sensory-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--arma-petrol) 0%, var(--arma-turq) 100%); transition: width 0.55s var(--ease); }
+    .sensory-val { text-align: left; font-size: 0.74rem; font-weight: 700; color: var(--arma-petrol-dark); }
+    .notes-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+
+    .note-tag {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--arma-turq-soft);
+      color: var(--arma-petrol);
+      border: 1px solid var(--border-turq);
+    }
+
+    .pairing-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-canvas);
+      border: 1px dashed var(--border-turq);
+      font-size: 0.82rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .sommelier-sheet { padding: 22px 20px 26px; }
+    .mood-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px; }
+
+    .mood-btn {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      text-align: right;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mood-btn.active, .mood-btn:hover { border-color: var(--arma-turq); background: var(--arma-turq-soft); }
+    .mood-btn strong { display: block; font-size: 0.87rem; color: var(--arma-petrol-dark); }
+    .mood-btn span { display: block; font-size: 0.73rem; color: var(--text-body); margin-top: 2px; }
+    .rec-list { margin-top: 16px; display: grid; gap: 9px; }
+
+    .rec-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px;
+      border-radius: 14px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+    }
+
+    .rec-card img { width: 56px; height: 56px; border-radius: 11px; object-fit: cover; flex-shrink: 0; }
+
+    .form-modal-box {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 22px 20px 26px;
+      box-shadow: var(--shadow-modal);
+    }
+
+    @media (min-width: 640px) { .form-modal-box { border-radius: 24px; } }
+
+    .form-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 16px;
+    }
+
+    .form-modal-head h3 { font-size: 1.1rem; font-weight: 900; color: var(--arma-petrol-dark); }
+
+    .close-plain {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .photo-uploader {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--arma-turq-mist);
+      border: 1.5px dashed var(--border-turq);
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 520px) { .photo-uploader { flex-direction: row; align-items: center; } }
+
+    .photo-preview-box {
+      width: 104px;
+      height: 104px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+
+    .photo-preview-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-upload-controls { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 520px) { .form-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+    .checks-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 14px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--arma-petrol-dark);
+      cursor: pointer;
+    }
+
+    .check-label input { width: 17px; height: 17px; accent-color: var(--arma-turq); }
+
+    .sliders-box {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .slider-row { display: grid; grid-template-columns: 95px 1fr 40px; align-items: center; gap: 10px; font-size: 0.79rem; font-weight: 700; color: var(--arma-petrol); }
+    .slider-row input[type="range"] { width: 100%; accent-color: var(--arma-turq); }
+
+    .icon-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .icon-opt {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--arma-petrol);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-opt.active { background: var(--arma-turq); border-color: var(--arma-turq); color: #FFFFFF; }
+
+    .form-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      z-index: 150;
+      background: var(--arma-petrol-dark);
+      color: #FFFFFF;
+      border: 1px solid var(--arma-turq);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-modal);
+      transition: transform 0.28s var(--ease);
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============================================================
+       بخش اول: منوی مشتریان (مسیر اصلی دامنه)
+       ============================================================ -->
+  <div id="customerView">
+    <header class="hero" id="top">
+      <div class="hero-frame"></div>
+      <div class="hero-corner tl"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M8 8 H110 M8 8 V110" stroke="currentColor" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/> <path d="M16 16 H78 C54 18 32 34 22 62 C18 74 16 86 16 96 V16 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.85"/> <!-- Main Boteh Jegheh nestled in corner --> <path d="M27 27 C37 22 48 25 46 35 C44 43 59 46 57 62 C55 77 41 84 29 79 C17 74 14 59 19 46 C23 36 22 30 27 27 Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <path d="M31 35 C37 33 41 36 40 42 C46 46 50 53 48 61 C46 70 38 74 31 71 C24 68 22 59 25 50 C28 43 27 37 31 35 Z" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.2" stroke-opacity="0.9"/> <!-- Inner almond flower --> <path d="M36 48 C41 51 43 57 41 62 C39 66 34 68 31 65 C28 62 28 55 32 51 C33 49 35 48 36 48 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.3"/> <circle cx="35" cy="57" r="2.6" fill="currentColor"/> <!-- Eslimi tendrils extending along edges --> <path d="M52 24 C66 20 82 24 94 16 C86 28 74 34 62 32" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <path d="M24 52 C20 66 24 82 16 94 C28 86 34 74 32 62" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <!-- Decorative Persian buds & dots --> <circle cx="66" cy="24" r="2.4" fill="currentColor"/> <circle cx="24" cy="66" r="2.4" fill="currentColor"/> <circle cx="100" cy="14" r="2.8" fill="currentColor" fill-opacity="0.85"/> <circle cx="14" cy="100" r="2.8" fill="currentColor" fill-opacity="0.85"/> <path d="M74 44 L77 50 L83 53 L77 56 L74 62 L71 56 L65 53 L71 50 Z" fill="currentColor" fill-opacity="0.75"/> </svg></div>
+      <div class="hero-corner tr"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M8 8 H110 M8 8 V110" stroke="currentColor" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/> <path d="M16 16 H78 C54 18 32 34 22 62 C18 74 16 86 16 96 V16 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.85"/> <!-- Main Boteh Jegheh nestled in corner --> <path d="M27 27 C37 22 48 25 46 35 C44 43 59 46 57 62 C55 77 41 84 29 79 C17 74 14 59 19 46 C23 36 22 30 27 27 Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <path d="M31 35 C37 33 41 36 40 42 C46 46 50 53 48 61 C46 70 38 74 31 71 C24 68 22 59 25 50 C28 43 27 37 31 35 Z" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.2" stroke-opacity="0.9"/> <!-- Inner almond flower --> <path d="M36 48 C41 51 43 57 41 62 C39 66 34 68 31 65 C28 62 28 55 32 51 C33 49 35 48 36 48 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.3"/> <circle cx="35" cy="57" r="2.6" fill="currentColor"/> <!-- Eslimi tendrils extending along edges --> <path d="M52 24 C66 20 82 24 94 16 C86 28 74 34 62 32" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <path d="M24 52 C20 66 24 82 16 94 C28 86 34 74 32 62" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <!-- Decorative Persian buds & dots --> <circle cx="66" cy="24" r="2.4" fill="currentColor"/> <circle cx="24" cy="66" r="2.4" fill="currentColor"/> <circle cx="100" cy="14" r="2.8" fill="currentColor" fill-opacity="0.85"/> <circle cx="14" cy="100" r="2.8" fill="currentColor" fill-opacity="0.85"/> <path d="M74 44 L77 50 L83 53 L77 56 L74 62 L71 56 L65 53 L71 50 Z" fill="currentColor" fill-opacity="0.75"/> </svg></div>
+      <div class="hero-corner bl"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M8 8 H110 M8 8 V110" stroke="currentColor" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/> <path d="M16 16 H78 C54 18 32 34 22 62 C18 74 16 86 16 96 V16 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.85"/> <!-- Main Boteh Jegheh nestled in corner --> <path d="M27 27 C37 22 48 25 46 35 C44 43 59 46 57 62 C55 77 41 84 29 79 C17 74 14 59 19 46 C23 36 22 30 27 27 Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <path d="M31 35 C37 33 41 36 40 42 C46 46 50 53 48 61 C46 70 38 74 31 71 C24 68 22 59 25 50 C28 43 27 37 31 35 Z" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.2" stroke-opacity="0.9"/> <!-- Inner almond flower --> <path d="M36 48 C41 51 43 57 41 62 C39 66 34 68 31 65 C28 62 28 55 32 51 C33 49 35 48 36 48 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.3"/> <circle cx="35" cy="57" r="2.6" fill="currentColor"/> <!-- Eslimi tendrils extending along edges --> <path d="M52 24 C66 20 82 24 94 16 C86 28 74 34 62 32" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <path d="M24 52 C20 66 24 82 16 94 C28 86 34 74 32 62" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <!-- Decorative Persian buds & dots --> <circle cx="66" cy="24" r="2.4" fill="currentColor"/> <circle cx="24" cy="66" r="2.4" fill="currentColor"/> <circle cx="100" cy="14" r="2.8" fill="currentColor" fill-opacity="0.85"/> <circle cx="14" cy="100" r="2.8" fill="currentColor" fill-opacity="0.85"/> <path d="M74 44 L77 50 L83 53 L77 56 L74 62 L71 56 L65 53 L71 50 Z" fill="currentColor" fill-opacity="0.75"/> </svg></div>
+      <div class="hero-corner br"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M8 8 H110 M8 8 V110" stroke="currentColor" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/> <path d="M16 16 H78 C54 18 32 34 22 62 C18 74 16 86 16 96 V16 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.85"/> <!-- Main Boteh Jegheh nestled in corner --> <path d="M27 27 C37 22 48 25 46 35 C44 43 59 46 57 62 C55 77 41 84 29 79 C17 74 14 59 19 46 C23 36 22 30 27 27 Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <path d="M31 35 C37 33 41 36 40 42 C46 46 50 53 48 61 C46 70 38 74 31 71 C24 68 22 59 25 50 C28 43 27 37 31 35 Z" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.2" stroke-opacity="0.9"/> <!-- Inner almond flower --> <path d="M36 48 C41 51 43 57 41 62 C39 66 34 68 31 65 C28 62 28 55 32 51 C33 49 35 48 36 48 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.3"/> <circle cx="35" cy="57" r="2.6" fill="currentColor"/> <!-- Eslimi tendrils extending along edges --> <path d="M52 24 C66 20 82 24 94 16 C86 28 74 34 62 32" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <path d="M24 52 C20 66 24 82 16 94 C28 86 34 74 32 62" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <!-- Decorative Persian buds & dots --> <circle cx="66" cy="24" r="2.4" fill="currentColor"/> <circle cx="24" cy="66" r="2.4" fill="currentColor"/> <circle cx="100" cy="14" r="2.8" fill="currentColor" fill-opacity="0.85"/> <circle cx="14" cy="100" r="2.8" fill="currentColor" fill-opacity="0.85"/> <path d="M74 44 L77 50 L83 53 L77 56 L74 62 L71 56 L65 53 L71 50 Z" fill="currentColor" fill-opacity="0.75"/> </svg></div>
+
+      <div class="container">
+        <nav class="top-bar">
+          <a href="#location" class="top-chip" onclick="smoothScrollToId(event, 'location')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>شاهین‌شهر • سعدی شمالی</span>
+          </a>
+
+          <a href="https://www.instagram.com/arma.coffeehouse" target="_blank" rel="noopener" class="top-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            <span dir="ltr">@arma.coffeehouse</span>
+          </a>
+        </nav>
+
+        <div class="hero-center">
+          <div class="hero-emblem-row">
+            <div class="hero-boteh-side"><svg viewBox="0 0 96 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <!-- Outer Persian Boteh Jegheh with sweeping tip --> <path d="M54 12 C70 10 82 22 74 36 C68 46 86 58 84 82 C82 106 64 120 44 120 C22 120 10 102 12 78 C14 54 32 42 44 28 C49 22 46 13 54 12 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/> <!-- Inner decorative contour --> <path d="M53 23 C62 23 68 30 63 39 C72 47 75 61 74 79 C73 97 60 109 44 109 C28 109 21 96 22 78 C23 60 36 49 46 37 C50 32 48 24 53 23 Z" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3" stroke-opacity="0.9"/> <!-- Inner floral medallion --> <path d="M47 54 C59 60 64 73 62 85 C60 95 52 101 44 101 C35 101 29 94 30 83 C31 71 38 60 47 54 Z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.7"/> <!-- Central stem & petals inside Boteh --> <path d="M46 95 V64 M46 84 C53 81 56 76 55 71 M46 84 C39 81 36 76 37 71 M46 74 C51 72 53 68 52 64 M46 74 C41 72 39 68 40 64" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/> <circle cx="46" cy="63" r="3.4" fill="currentColor"/> <circle cx="46" cy="91" r="2.2" fill="currentColor"/> <!-- Orbiting dots along curved paisley crown --> <circle cx="76" cy="18" r="2.8" fill="currentColor"/> <circle cx="84" cy="28" r="2.2" fill="currentColor" fill-opacity="0.85"/> <circle cx="32" cy="24" r="2.2" fill="currentColor" fill-opacity="0.8"/> <circle cx="20" cy="40" r="2" fill="currentColor" fill-opacity="0.75"/> </svg></div>
+            <div class="arma-emblem">
+              <span class="emblem-line"></span>
+              <div>
+                <h1 class="arma-name-fa">کافه آرما</h1>
+                <div class="arma-sub-fa">
+                  <span class="rule"></span>
+                  <span>قهوه و بیشتر</span>
+                  <span class="rule"></span>
+                </div>
+              </div>
+              <span class="emblem-line"></span>
+            </div>
+            <div class="hero-boteh-side mirror"><svg viewBox="0 0 96 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <!-- Outer Persian Boteh Jegheh with sweeping tip --> <path d="M54 12 C70 10 82 22 74 36 C68 46 86 58 84 82 C82 106 64 120 44 120 C22 120 10 102 12 78 C14 54 32 42 44 28 C49 22 46 13 54 12 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/> <!-- Inner decorative contour --> <path d="M53 23 C62 23 68 30 63 39 C72 47 75 61 74 79 C73 97 60 109 44 109 C28 109 21 96 22 78 C23 60 36 49 46 37 C50 32 48 24 53 23 Z" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3" stroke-opacity="0.9"/> <!-- Inner floral medallion --> <path d="M47 54 C59 60 64 73 62 85 C60 95 52 101 44 101 C35 101 29 94 30 83 C31 71 38 60 47 54 Z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.7"/> <!-- Central stem & petals inside Boteh --> <path d="M46 95 V64 M46 84 C53 81 56 76 55 71 M46 84 C39 81 36 76 37 71 M46 74 C51 72 53 68 52 64 M46 74 C41 72 39 68 40 64" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/> <circle cx="46" cy="63" r="3.4" fill="currentColor"/> <circle cx="46" cy="91" r="2.2" fill="currentColor"/> <!-- Orbiting dots along curved paisley crown --> <circle cx="76" cy="18" r="2.8" fill="currentColor"/> <circle cx="84" cy="28" r="2.2" fill="currentColor" fill-opacity="0.85"/> <circle cx="32" cy="24" r="2.2" fill="currentColor" fill-opacity="0.8"/> <circle cx="20" cy="40" r="2" fill="currentColor" fill-opacity="0.75"/> </svg></div>
+          </div>
+
+          <p class="hero-motto">طعم خوش لحظه‌ها &nbsp;&bull;&nbsp; قهوه خوب، حال خوب</p>
+
+          <div class="hero-stats">
+            <span class="hero-stat-pill" id="statItemsCount">۲۵ آیتم کامل منو</span>
+            <span class="hero-stat-pill" id="statCatsCount">۴ لاین تخصصی</span>
+            <span class="hero-stat-pill">صبحانه تازه و گرم</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-ornament-band"><svg viewBox="0 0 960 44" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"> <line x1="0" y1="6" x2="960" y2="6" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/> <line x1="0" y1="38" x2="960" y2="38" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/> <g stroke="currentColor" fill="currentColor"> <!-- Repeating rhythmic Persian arches & shamsa medallions --> <path d="M0 22 Q30 6 60 22 Q90 38 120 22 Q150 6 180 22 Q210 38 240 22 Q270 6 300 22 Q330 38 360 22 Q390 6 420 22 Q450 38 480 22 Q510 6 540 22 Q570 38 600 22 Q630 6 660 22 Q690 38 720 22 Q750 6 780 22 Q810 38 840 22 Q870 6 900 22 Q930 38 960 22" fill="none" stroke-width="1.6" stroke-opacity="0.7"/> <path d="M0 22 Q30 38 60 22 Q90 6 120 22 Q150 38 180 22 Q210 6 240 22 Q270 38 300 22 Q330 6 360 22 Q390 38 420 22 Q450 6 480 22 Q510 38 540 22 Q570 6 600 22 Q630 38 660 22 Q690 6 720 22 Q750 38 780 22 Q810 6 840 22 Q870 38 900 22 Q930 6 960 22" fill="none" stroke-width="1.2" stroke-opacity="0.45"/> <!-- Diamond rosettes at every 60px --> <polygon points="60,12 68,22 60,32 52,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="180,12 188,22 180,32 172,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="300,12 308,22 300,32 292,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="420,12 428,22 420,32 412,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="540,12 548,22 540,32 532,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="660,12 668,22 660,32 652,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="780,12 788,22 780,32 772,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="900,12 908,22 900,32 892,22" fill-opacity="0.35" stroke-width="1.4"/> <!-- Small dots at alternating intersections --> <circle cx="120" cy="22" r="3.5" fill-opacity="0.85"/> <circle cx="240" cy="22" r="3.5" fill-opacity="0.85"/> <circle cx="360" cy="22" r="3.5" fill-opacity="0.85"/> <circle cx="480" cy="22" r="4.5" fill-opacity="0.95"/> <circle cx="600" cy="22" r="3.5" fill-opacity="0.85"/> <circle cx="720" cy="22" r="3.5" fill-opacity="0.85"/> <circle cx="840" cy="22" r="3.5" fill-opacity="0.85"/> </g> </svg></div>
+    </header>
+
+    <section class="container featured-section" id="featuredSection">
+      <div class="persian-divider"><svg viewBox="0 0 360 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <!-- Left & right ornamental lines --> <path d="M6 23 H102 M258 23 H354" stroke="#189B9C" stroke-width="1.4" stroke-opacity="0.55" stroke-linecap="round"/> <circle cx="6" cy="23" r="2.8" fill="#189B9C"/> <circle cx="354" cy="23" r="2.8" fill="#189B9C"/> <!-- Left Boteh Jegheh leaning inward --> <path d="M126 11 C134 11 138 17 134 22 C142 24 146 31 140 36 C133 41 120 38 114 31 C108 24 111 14 120 12 C123 11 124 11 126 11 Z" fill="#20B2B2" fill-opacity="0.22" stroke="#0B4B52" stroke-width="1.6"/> <circle cx="126" cy="25" r="2.4" fill="#0B4B52"/> <!-- Right Boteh Jegheh mirrored --> <path d="M234 11 C226 11 222 17 226 22 C218 24 214 31 220 36 C227 41 240 38 246 31 C252 24 249 14 240 12 C237 11 236 11 234 11 Z" fill="#20B2B2" fill-opacity="0.22" stroke="#0B4B52" stroke-width="1.6"/> <circle cx="234" cy="25" r="2.4" fill="#0B4B52"/> <!-- Center Persian Toranj / Shamsa Medallion --> <path d="M180 4 C190 12 204 16 212 23 C204 30 190 34 180 42 C170 34 156 30 148 23 C156 16 170 12 180 4 Z" fill="#E3F5F5" stroke="#0B4B52" stroke-width="1.8" stroke-linejoin="round"/> <path d="M180 11 C186 16 194 19 199 23 C194 27 186 30 180 35 C174 30 166 27 161 23 C166 19 174 16 180 11 Z" fill="#20B2B2" fill-opacity="0.35" stroke="#158F91" stroke-width="1.3"/> <circle cx="180" cy="23" r="4" fill="#0B4B52"/> <!-- Eslimi curls connecting medallion to Botehs --> <path d="M102 23 C106 16 110 13 115 14 M258 23 C254 16 250 13 245 14" stroke="#158F91" stroke-width="1.4" stroke-linecap="round"/> </svg></div>
+
+      <div class="section-top-row">
+        <div>
+          <span class="eyebrow-fa">انتخاب اختصاصی باریستا</span>
+          <h2 class="section-heading">پیشنهاد ویژه کافه آرما</h2>
+        </div>
+        <span class="subtle-hint">لمس برای جزئیات طعم</span>
+      </div>
+
+      <div class="featured-track" id="featuredTrack"></div>
+
+      <div class="sommelier-bar" onclick="openSommelierModal()">
+        <div class="sommelier-left">
+          <div class="sommelier-icon">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          </div>
+          <div>
+            <div class="sommelier-title">انتخاب سریع بر اساس حال‌وهوای الان</div>
+            <div class="sommelier-sub">اگر بین نوشیدنی‌ها تردید دارید، پیشنهاد اختصاصی باریستا را ببینید</div>
+          </div>
+        </div>
+        <span class="sommelier-btn">پیشنهاد هوشمند</span>
+      </div>
+    </section>
+
+    <div class="sticky-bar" id="stickyBar">
+      <div class="container sticky-layout">
+        <div class="cat-nav" id="catNav"></div>
+
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="جستجو در منو (لاته، املت، شیر پسته...)" autocomplete="off" />
+          <button type="button" id="searchClear" class="search-clear" aria-label="پاک کردن">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="container" id="menuRoot"></main>
+
+    <section class="container letter-section">
+      <div class="persian-divider"><svg viewBox="0 0 360 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <!-- Left & right ornamental lines --> <path d="M6 23 H102 M258 23 H354" stroke="#189B9C" stroke-width="1.4" stroke-opacity="0.55" stroke-linecap="round"/> <circle cx="6" cy="23" r="2.8" fill="#189B9C"/> <circle cx="354" cy="23" r="2.8" fill="#189B9C"/> <!-- Left Boteh Jegheh leaning inward --> <path d="M126 11 C134 11 138 17 134 22 C142 24 146 31 140 36 C133 41 120 38 114 31 C108 24 111 14 120 12 C123 11 124 11 126 11 Z" fill="#20B2B2" fill-opacity="0.22" stroke="#0B4B52" stroke-width="1.6"/> <circle cx="126" cy="25" r="2.4" fill="#0B4B52"/> <!-- Right Boteh Jegheh mirrored --> <path d="M234 11 C226 11 222 17 226 22 C218 24 214 31 220 36 C227 41 240 38 246 31 C252 24 249 14 240 12 C237 11 236 11 234 11 Z" fill="#20B2B2" fill-opacity="0.22" stroke="#0B4B52" stroke-width="1.6"/> <circle cx="234" cy="25" r="2.4" fill="#0B4B52"/> <!-- Center Persian Toranj / Shamsa Medallion --> <path d="M180 4 C190 12 204 16 212 23 C204 30 190 34 180 42 C170 34 156 30 148 23 C156 16 170 12 180 4 Z" fill="#E3F5F5" stroke="#0B4B52" stroke-width="1.8" stroke-linejoin="round"/> <path d="M180 11 C186 16 194 19 199 23 C194 27 186 30 180 35 C174 30 166 27 161 23 C166 19 174 16 180 11 Z" fill="#20B2B2" fill-opacity="0.35" stroke="#158F91" stroke-width="1.3"/> <circle cx="180" cy="23" r="4" fill="#0B4B52"/> <!-- Eslimi curls connecting medallion to Botehs --> <path d="M102 23 C106 16 110 13 115 14 M258 23 C254 16 250 13 245 14" stroke="#158F91" stroke-width="1.4" stroke-linecap="round"/> </svg></div>
+
+      <div class="letter-card">
+        <div class="letter-corner tl"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M8 8 H110 M8 8 V110" stroke="currentColor" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/> <path d="M16 16 H78 C54 18 32 34 22 62 C18 74 16 86 16 96 V16 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.85"/> <!-- Main Boteh Jegheh nestled in corner --> <path d="M27 27 C37 22 48 25 46 35 C44 43 59 46 57 62 C55 77 41 84 29 79 C17 74 14 59 19 46 C23 36 22 30 27 27 Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <path d="M31 35 C37 33 41 36 40 42 C46 46 50 53 48 61 C46 70 38 74 31 71 C24 68 22 59 25 50 C28 43 27 37 31 35 Z" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.2" stroke-opacity="0.9"/> <!-- Inner almond flower --> <path d="M36 48 C41 51 43 57 41 62 C39 66 34 68 31 65 C28 62 28 55 32 51 C33 49 35 48 36 48 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.3"/> <circle cx="35" cy="57" r="2.6" fill="currentColor"/> <!-- Eslimi tendrils extending along edges --> <path d="M52 24 C66 20 82 24 94 16 C86 28 74 34 62 32" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <path d="M24 52 C20 66 24 82 16 94 C28 86 34 74 32 62" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <!-- Decorative Persian buds & dots --> <circle cx="66" cy="24" r="2.4" fill="currentColor"/> <circle cx="24" cy="66" r="2.4" fill="currentColor"/> <circle cx="100" cy="14" r="2.8" fill="currentColor" fill-opacity="0.85"/> <circle cx="14" cy="100" r="2.8" fill="currentColor" fill-opacity="0.85"/> <path d="M74 44 L77 50 L83 53 L77 56 L74 62 L71 56 L65 53 L71 50 Z" fill="currentColor" fill-opacity="0.75"/> </svg></div>
+        <div class="letter-corner tr"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M8 8 H110 M8 8 V110" stroke="currentColor" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/> <path d="M16 16 H78 C54 18 32 34 22 62 C18 74 16 86 16 96 V16 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.85"/> <!-- Main Boteh Jegheh nestled in corner --> <path d="M27 27 C37 22 48 25 46 35 C44 43 59 46 57 62 C55 77 41 84 29 79 C17 74 14 59 19 46 C23 36 22 30 27 27 Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <path d="M31 35 C37 33 41 36 40 42 C46 46 50 53 48 61 C46 70 38 74 31 71 C24 68 22 59 25 50 C28 43 27 37 31 35 Z" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.2" stroke-opacity="0.9"/> <!-- Inner almond flower --> <path d="M36 48 C41 51 43 57 41 62 C39 66 34 68 31 65 C28 62 28 55 32 51 C33 49 35 48 36 48 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.3"/> <circle cx="35" cy="57" r="2.6" fill="currentColor"/> <!-- Eslimi tendrils extending along edges --> <path d="M52 24 C66 20 82 24 94 16 C86 28 74 34 62 32" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <path d="M24 52 C20 66 24 82 16 94 C28 86 34 74 32 62" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <!-- Decorative Persian buds & dots --> <circle cx="66" cy="24" r="2.4" fill="currentColor"/> <circle cx="24" cy="66" r="2.4" fill="currentColor"/> <circle cx="100" cy="14" r="2.8" fill="currentColor" fill-opacity="0.85"/> <circle cx="14" cy="100" r="2.8" fill="currentColor" fill-opacity="0.85"/> <path d="M74 44 L77 50 L83 53 L77 56 L74 62 L71 56 L65 53 L71 50 Z" fill="currentColor" fill-opacity="0.75"/> </svg></div>
+        <div class="letter-corner bl"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M8 8 H110 M8 8 V110" stroke="currentColor" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/> <path d="M16 16 H78 C54 18 32 34 22 62 C18 74 16 86 16 96 V16 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.85"/> <!-- Main Boteh Jegheh nestled in corner --> <path d="M27 27 C37 22 48 25 46 35 C44 43 59 46 57 62 C55 77 41 84 29 79 C17 74 14 59 19 46 C23 36 22 30 27 27 Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <path d="M31 35 C37 33 41 36 40 42 C46 46 50 53 48 61 C46 70 38 74 31 71 C24 68 22 59 25 50 C28 43 27 37 31 35 Z" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.2" stroke-opacity="0.9"/> <!-- Inner almond flower --> <path d="M36 48 C41 51 43 57 41 62 C39 66 34 68 31 65 C28 62 28 55 32 51 C33 49 35 48 36 48 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.3"/> <circle cx="35" cy="57" r="2.6" fill="currentColor"/> <!-- Eslimi tendrils extending along edges --> <path d="M52 24 C66 20 82 24 94 16 C86 28 74 34 62 32" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <path d="M24 52 C20 66 24 82 16 94 C28 86 34 74 32 62" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <!-- Decorative Persian buds & dots --> <circle cx="66" cy="24" r="2.4" fill="currentColor"/> <circle cx="24" cy="66" r="2.4" fill="currentColor"/> <circle cx="100" cy="14" r="2.8" fill="currentColor" fill-opacity="0.85"/> <circle cx="14" cy="100" r="2.8" fill="currentColor" fill-opacity="0.85"/> <path d="M74 44 L77 50 L83 53 L77 56 L74 62 L71 56 L65 53 L71 50 Z" fill="currentColor" fill-opacity="0.75"/> </svg></div>
+        <div class="letter-corner br"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M8 8 H110 M8 8 V110" stroke="currentColor" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/> <path d="M16 16 H78 C54 18 32 34 22 62 C18 74 16 86 16 96 V16 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.85"/> <!-- Main Boteh Jegheh nestled in corner --> <path d="M27 27 C37 22 48 25 46 35 C44 43 59 46 57 62 C55 77 41 84 29 79 C17 74 14 59 19 46 C23 36 22 30 27 27 Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/> <path d="M31 35 C37 33 41 36 40 42 C46 46 50 53 48 61 C46 70 38 74 31 71 C24 68 22 59 25 50 C28 43 27 37 31 35 Z" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.2" stroke-opacity="0.9"/> <!-- Inner almond flower --> <path d="M36 48 C41 51 43 57 41 62 C39 66 34 68 31 65 C28 62 28 55 32 51 C33 49 35 48 36 48 Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.3"/> <circle cx="35" cy="57" r="2.6" fill="currentColor"/> <!-- Eslimi tendrils extending along edges --> <path d="M52 24 C66 20 82 24 94 16 C86 28 74 34 62 32" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <path d="M24 52 C20 66 24 82 16 94 C28 86 34 74 32 62" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.9"/> <!-- Decorative Persian buds & dots --> <circle cx="66" cy="24" r="2.4" fill="currentColor"/> <circle cx="24" cy="66" r="2.4" fill="currentColor"/> <circle cx="100" cy="14" r="2.8" fill="currentColor" fill-opacity="0.85"/> <circle cx="14" cy="100" r="2.8" fill="currentColor" fill-opacity="0.85"/> <path d="M74 44 L77 50 L83 53 L77 56 L74 62 L71 56 L65 53 L71 50 Z" fill="currentColor" fill-opacity="0.75"/> </svg></div>
+
+        <div class="letter-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span>مشتریان عزیز و دوست‌داشتنی ما</span>
+        </div>
+        <p class="letter-body">
+          از اینکه <strong>کافه آرما</strong> رو برای لحظه‌های خاصتون انتخاب می‌کنید، صمیمانه سپاسگزاریم.
+          حضور شما، سفارش‌های قشنگتون و لبخندهای مهربونتون، به ما انگیزه میده تا هر روز با عشق بیشتری پذیرای شما باشیم.
+        </p>
+        <div class="letter-sign">
+          <span>ممنون که آرما رو انتخاب کردید</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <footer class="container" id="location">
+      <div class="footer-card">
+        <div class="hero-ornament-band" style="height:34px; border-top:none; border-bottom:1px solid rgba(255,255,255,0.2);"><svg viewBox="0 0 960 44" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"> <line x1="0" y1="6" x2="960" y2="6" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/> <line x1="0" y1="38" x2="960" y2="38" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/> <g stroke="currentColor" fill="currentColor"> <!-- Repeating rhythmic Persian arches & shamsa medallions --> <path d="M0 22 Q30 6 60 22 Q90 38 120 22 Q150 6 180 22 Q210 38 240 22 Q270 6 300 22 Q330 38 360 22 Q390 6 420 22 Q450 38 480 22 Q510 6 540 22 Q570 38 600 22 Q630 6 660 22 Q690 38 720 22 Q750 6 780 22 Q810 38 840 22 Q870 6 900 22 Q930 38 960 22" fill="none" stroke-width="1.6" stroke-opacity="0.7"/> <path d="M0 22 Q30 38 60 22 Q90 6 120 22 Q150 38 180 22 Q210 6 240 22 Q270 38 300 22 Q330 6 360 22 Q390 38 420 22 Q450 6 480 22 Q510 38 540 22 Q570 6 600 22 Q630 38 660 22 Q690 6 720 22 Q750 38 780 22 Q810 6 840 22 Q870 38 900 22 Q930 6 960 22" fill="none" stroke-width="1.2" stroke-opacity="0.45"/> <!-- Diamond rosettes at every 60px --> <polygon points="60,12 68,22 60,32 52,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="180,12 188,22 180,32 172,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="300,12 308,22 300,32 292,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="420,12 428,22 420,32 412,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="540,12 548,22 540,32 532,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="660,12 668,22 660,32 652,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="780,12 788,22 780,32 772,22" fill-opacity="0.35" stroke-width="1.4"/> <polygon points="900,12 908,22 900,32 892,22" fill-opacity="0.35" stroke-width="1.4"/> <!-- Small dots at alternating intersections --> <circle cx="120" cy="22" r="3.5" fill-opacity="0.85"/> <circle cx="240" cy="22" r="3.5" fill-opacity="0.85"/> <circle cx="360" cy="22" r="3.5" fill-opacity="0.85"/> <circle cx="480" cy="22" r="4.5" fill-opacity="0.95"/> <circle cx="600" cy="22" r="3.5" fill-opacity="0.85"/> <circle cx="720" cy="22" r="3.5" fill-opacity="0.85"/> <circle cx="840" cy="22" r="3.5" fill-opacity="0.85"/> </g> </svg></div>
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-brand-row">
+                <div class="footer-mark">آرما</div>
+                <div>
+                  <div style="font-size:1.1rem; font-weight:800;">کافه آرما</div>
+                  <div style="font-size:0.84rem; color:#A8EFEF;">قهوه، دمنوش و صبحانه تازه</div>
+                </div>
+              </div>
+              <p class="footer-addr">
+                <strong>نشانی:</strong> شاهین‌شهر، سعدی شمالی، خیابان خواجه عبدالله انصاری
+                <br />
+                <span style="opacity:0.82; font-size:0.83rem;">از حضور گرم شما سپاسگزاریم • منتظر دیدار دوباره‌تان هستیم</span>
+              </p>
+            </div>
+
+            <div class="footer-actions">
+              <a href="https://www.instagram.com/arma.coffeehouse" target="_blank" rel="noopener" class="footer-btn btn-white">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                <span dir="ltr">@arma.coffeehouse</span>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=شاهین+شهر+سعدی+شمالی+خواجه+عبدالله+انصاری" target="_blank" rel="noopener" class="footer-btn btn-turq">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>مسیریابی روی نقشه</span>
+              </a>
+              <button type="button" class="footer-btn btn-outline" onclick="copyAddress()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>کپی نشانی</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>تمامی قیمت‌ها به هزار تومان می‌باشد</span>
+            <span>کافه آرما • شاهین‌شهر</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <button type="button" id="backTop" class="back-top" aria-label="بازگشت به بالا" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+  </div>
+
+  <!-- ============================================================
+       بخش دوم: داشبورد مدیریت با پسورد (مسیر /dashboard یا #dashboard)
+       ============================================================ -->
+  <section id="dashboardView">
+    <div id="dashLoginScreen" class="login-wrap">
+      <div class="login-card">
+        <div class="login-emblem"><svg viewBox="0 0 96 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <!-- Outer Persian Boteh Jegheh with sweeping tip --> <path d="M54 12 C70 10 82 22 74 36 C68 46 86 58 84 82 C82 106 64 120 44 120 C22 120 10 102 12 78 C14 54 32 42 44 28 C49 22 46 13 54 12 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/> <!-- Inner decorative contour --> <path d="M53 23 C62 23 68 30 63 39 C72 47 75 61 74 79 C73 97 60 109 44 109 C28 109 21 96 22 78 C23 60 36 49 46 37 C50 32 48 24 53 23 Z" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3" stroke-opacity="0.9"/> <!-- Inner floral medallion --> <path d="M47 54 C59 60 64 73 62 85 C60 95 52 101 44 101 C35 101 29 94 30 83 C31 71 38 60 47 54 Z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.7"/> <!-- Central stem & petals inside Boteh --> <path d="M46 95 V64 M46 84 C53 81 56 76 55 71 M46 84 C39 81 36 76 37 71 M46 74 C51 72 53 68 52 64 M46 74 C41 72 39 68 40 64" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/> <circle cx="46" cy="63" r="3.4" fill="currentColor"/> <circle cx="46" cy="91" r="2.2" fill="currentColor"/> <!-- Orbiting dots along curved paisley crown --> <circle cx="76" cy="18" r="2.8" fill="currentColor"/> <circle cx="84" cy="28" r="2.2" fill="currentColor" fill-opacity="0.85"/> <circle cx="32" cy="24" r="2.2" fill="currentColor" fill-opacity="0.8"/> <circle cx="20" cy="40" r="2" fill="currentColor" fill-opacity="0.75"/> </svg></div>
+        <h1 class="login-title">داشبورد مدیریت کافه آرما</h1>
+        <p class="login-sub">پسورد داشبورد را وارد کنید</p>
+
+        <form id="dashLoginForm" onsubmit="handleDashLogin(event)">
+          <div class="field-group">
+            <label class="field-label" for="dashPassInput">پسورد داشبورد</label>
+            <input id="dashPassInput" class="input" type="password" required placeholder="••••••••" dir="ltr" style="text-align:center; font-weight:800;" />
+          </div>
+          <button type="submit" id="dashLoginBtn" class="btn btn-primary btn-full">ورود به داشبورد</button>
+          <div id="dashLoginErr" class="login-error"></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="dashShell" class="dash-shell">
+      <header class="dash-header">
+        <div class="container dash-header-row">
+          <div class="dash-brand">
+            <div class="dash-mark">آرما</div>
+            <div>
+              <div class="dash-title">داشبورد مدیریت منوی کافه آرما</div>
+              <div class="dash-sub">ذخیره مستقیم روی سرور + بارگذاری لوکال عکس‌ها</div>
+            </div>
+          </div>
+
+          <div class="dash-actions">
+            <a href="/" class="dash-hdr-btn turq">مشاهده منو</a>
+            <button type="button" class="dash-hdr-btn" onclick="handleDashLogout()">خروج</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">کل آیتم‌ها</div>
+            <div class="stat-val" id="kpiTotal">۰</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">موجود</div>
+            <div class="stat-val green" id="kpiAvail">۰</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">ناموجود</div>
+            <div class="stat-val red" id="kpiUnavail">۰</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">لاین‌ها</div>
+            <div class="stat-val" id="kpiCats">۰</div>
+          </div>
+        </section>
+
+        <div class="dash-tabs">
+          <button type="button" class="dash-tab active" data-dtab="items" onclick="switchDashTab('items')">آیتم‌ها و قیمت‌ها</button>
+          <button type="button" class="dash-tab" data-dtab="cats" onclick="switchDashTab('cats')">دسته‌بندی‌ها</button>
+          <button type="button" class="dash-tab" data-dtab="settings" onclick="switchDashTab('settings')">تنظیمات و پشتیبان</button>
+        </div>
+
+        <div id="dpanel-items" class="dash-panel active">
+          <div class="toolbar-card">
+            <div class="toolbar-top">
+              <div class="search-box" style="width:auto; flex:1; min-width:210px;">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="dashSearch" placeholder="جستجو در آیتم‌ها..." oninput="renderDashItems()" />
+              </div>
+              <button type="button" class="btn btn-primary" onclick="openDashItemModal()">+ آیتم جدید</button>
+            </div>
+            <div class="cat-filter-row" id="dashCatFilter"></div>
+          </div>
+
+          <div class="dash-items-grid" id="dashItemsGrid"></div>
+        </div>
+
+        <div id="dpanel-cats" class="dash-panel">
+          <div class="toolbar-card">
+            <div class="toolbar-top">
+              <strong style="color:var(--arma-petrol-dark);">مدیریت لاین‌ها</strong>
+              <button type="button" class="btn btn-primary" onclick="openDashCatModal()">+ دسته‌بندی جدید</button>
+            </div>
+          </div>
+          <div class="cat-list-grid" id="dashCatGrid"></div>
+        </div>
+
+        <div id="dpanel-settings" class="dash-panel">
+          <div class="info-card">
+            <h3 style="font-size:1rem; font-weight:800; color:var(--arma-petrol-dark); margin-bottom:8px;">پشتیبان و بازنشانی</h3>
+            <p style="font-size:0.82rem; color:var(--text-body); margin-bottom:14px;">
+              تمام تغییرات منو و عکس‌های آپلودی روی سرور ذخیره می‌شوند. در صورت نیاز می‌توانید نسخه پشتیبان JSON دانلود کنید.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="btn btn-soft" onclick="exportJsonBackup()">دانلود پشتیبان JSON</button>
+              <button type="button" class="btn btn-danger" onclick="resetMenuOnServer()">بازنشانی به منوی پیش‌فرض</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- مودال جزئیات آیتم در منوی مشتری -->
+  <div id="detailModal" class="modal-overlay" onclick="closeModal('detailModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-photo-box">
+        <img id="modalImg" src="" alt="" />
+        <div class="modal-photo-fade"></div>
+        <span id="modalCatTag" class="modal-cat-tag"></span>
+        <button type="button" class="modal-close" onclick="closeModal('detailModal')" aria-label="بستن">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-content">
+        <div class="modal-head-row">
+          <div>
+            <h3 id="modalTitleFa" class="modal-name-fa"></h3>
+            <div id="modalSubFa" class="modal-sub-fa"></div>
+          </div>
+          <div class="modal-price">
+            <strong id="modalPriceVal"></strong>
+            <span id="modalPriceUnit">هزار تومان</span>
+          </div>
+        </div>
+
+        <p id="modalDesc" class="modal-desc"></p>
+
+        <div class="sensory-panel">
+          <div class="sensory-row">
+            <span id="lblStat1" class="sensory-label">عطر و غلظت</span>
+            <div class="sensory-bar"><div id="bar1" class="sensory-fill"></div></div>
+            <span id="val1" class="sensory-val"></span>
+          </div>
+          <div class="sensory-row">
+            <span id="lblStat2" class="sensory-label">میزان شیرینی</span>
+            <div class="sensory-bar"><div id="bar2" class="sensory-fill"></div></div>
+            <span id="val2" class="sensory-val"></span>
+          </div>
+          <div class="sensory-row">
+            <span id="lblStat3" class="sensory-label">سطح کافئین</span>
+            <div class="sensory-bar"><div id="bar3" class="sensory-fill"></div></div>
+            <span id="val3" class="sensory-val"></span>
+          </div>
+        </div>
+
+        <div id="modalNotes" class="notes-row"></div>
+
+        <div class="pairing-note" id="modalPairingBox">
+          <svg width="17" height="17" style="color:var(--arma-turq-deep); flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+          <span id="modalPairing"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال پیشنهاد هوشمند باریستا -->
+  <div id="sommelierModal" class="modal-overlay" onclick="closeModal('sommelierModal')">
+    <div class="modal-sheet sommelier-sheet" onclick="event.stopPropagation()">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <span class="eyebrow-fa">قهوه خوب، حال خوب</span>
+          <h3 style="font-size:1.15rem; font-weight:800; color:var(--arma-petrol-dark);">الان چه حال‌وهوایی دارید؟</h3>
+        </div>
+        <button type="button" class="modal-close" style="position:static;" onclick="closeModal('sommelierModal')" aria-label="بستن">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mood-grid" id="moodOptions">
+        <button type="button" class="mood-btn active" data-mood="energy" onclick="selectMood('energy')">
+          <strong>انرژی و تمرکز</strong>
+          <span>کافئین بالا، طعم خالص قهوه</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="cozy" onclick="selectMood('cozy')">
+          <strong>آرامش و لطافت</strong>
+          <span>دمنوش‌های معطر و سبک</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="luxury" onclick="selectMood('luxury')">
+          <strong>مقوی و خاص آرما</strong>
+          <span>شیرهای طعم‌دار و ادویه‌ای</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="breakfast" onclick="selectMood('breakfast')">
+          <strong>صبحانه گرم و کامل</strong>
+          <span>املت، پنیر برشته و تست‌ها</span>
+        </button>
+      </div>
+
+      <div id="sommelierResults" class="rec-list"></div>
+    </div>
+  </div>
+
+  <!-- مودال افزودن / ویرایش آیتم در داشبورد -->
+  <div id="dashItemModal" class="modal-overlay" onclick="closeModal('dashItemModal')">
+    <div class="form-modal-box" onclick="event.stopPropagation()">
+      <div class="form-modal-head">
+        <h3 id="dItemModalTitle">افزودن آیتم جدید</h3>
+        <button type="button" class="close-plain" onclick="closeModal('dashItemModal')">✕</button>
+      </div>
+
+      <form id="dItemForm" onsubmit="saveDashItemForm(event)">
+        <input type="hidden" id="dfId" />
+
+        <div class="photo-uploader">
+          <div class="photo-preview-box">
+            <img id="dfImgPreview" src="" alt="پیش‌نمایش عکس" />
+          </div>
+          <div class="photo-upload-controls">
+            <label class="btn btn-soft btn-sm" style="cursor:pointer; width:fit-content;">
+              <span id="dfUploadLabel">بارگذاری عکس لوکال روی سرور</span>
+              <input type="file" id="dfImgFile" accept="image/*" style="display:none;" onchange="handleLocalPhotoUpload(event)" />
+            </label>
+            <input type="text" id="dfImgPath" class="input" placeholder="مسیر عکس روی سرور (/uploads/...)" dir="ltr" oninput="updateDashImgPreview()" />
+            <span style="font-size:0.72rem; color:var(--text-muted);">عکس انتخاب‌شده مستقیماً روی دیسک سرور ذخیره می‌شود.</span>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="dfName">نام آیتم *</label>
+            <input id="dfName" class="input" type="text" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="dfCategory">دسته‌بندی *</label>
+            <select id="dfCategory" class="select" required></select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="dfPrice">قیمت (هزار تومان) *</label>
+            <input id="dfPrice" class="input" type="number" min="0" step="1" required dir="ltr" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="dfBadge">برچسب روی عکس</label>
+            <input id="dfBadge" class="input" type="text" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="dfSub">زیرعنوان کوتاه</label>
+          <input id="dfSub" class="input" type="text" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="dfDesc">توضیحات</label>
+          <textarea id="dfDesc" class="textarea"></textarea>
+        </div>
+
+        <div class="checks-row">
+          <label class="check-label"><input type="checkbox" id="dfAvailable" checked /> موجود</label>
+          <label class="check-label"><input type="checkbox" id="dfFeatured" /> پیشنهاد ویژه</label>
+          <label class="check-label"><input type="checkbox" id="dfIsFood" /> صبحانه / خوراکی</label>
+        </div>
+
+        <div class="sliders-box">
+          <div class="slider-row">
+            <span>عطر و غلظت</span>
+            <input type="range" id="dfIntensity" min="0" max="100" value="70" oninput="document.getElementById('doInt').textContent=toFa(this.value)+'٪'" />
+            <span id="doInt">۷۰٪</span>
+          </div>
+          <div class="slider-row">
+            <span>میزان شیرینی</span>
+            <input type="range" id="dfSweetness" min="0" max="100" value="40" oninput="document.getElementById('doSwt').textContent=toFa(this.value)+'٪'" />
+            <span id="doSwt">۴۰٪</span>
+          </div>
+          <div class="slider-row">
+            <span>کافئین / سیری</span>
+            <input type="range" id="dfCaffeine" min="0" max="100" value="50" oninput="document.getElementById('doCaf').textContent=toFa(this.value)+'٪'" />
+            <span id="doCaf">۵۰٪</span>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="dfNotes">ویژگی‌ها (با ویرگول)</label>
+            <input id="dfNotes" class="input" type="text" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="dfPairing">پیشنهاد همراهی</label>
+            <input id="dfPairing" class="input" type="text" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">پیشنهاد هوشمند حال‌وهوا:</span>
+          <div class="checks-row" style="margin-bottom:0;">
+            <label class="check-label"><input type="checkbox" class="dfMood" value="energy" /> انرژی و تمرکز</label>
+            <label class="check-label"><input type="checkbox" class="dfMood" value="cozy" /> آرامش و لطافت</label>
+            <label class="check-label"><input type="checkbox" class="dfMood" value="luxury" /> مقوی و خاص آرما</label>
+            <label class="check-label"><input type="checkbox" class="dfMood" value="breakfast" /> صبحانه گرم و کامل</label>
+          </div>
+        </div>
+
+        <div class="form-modal-footer">
+          <button type="button" id="dfDeleteBtn" class="btn btn-danger btn-sm" style="display:none;" onclick="deleteDashItem()">حذف آیتم</button>
+          <div style="display:flex; gap:8px; margin-right:auto;">
+            <button type="button" class="btn btn-outline" onclick="closeModal('dashItemModal')">انصراف</button>
+            <button type="submit" id="dfSaveBtn" class="btn btn-primary">ذخیره روی سرور</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال افزودن / ویرایش دسته‌بندی در داشبورد -->
+  <div id="dashCatModal" class="modal-overlay" onclick="closeModal('dashCatModal')">
+    <div class="form-modal-box" style="max-width:450px;" onclick="event.stopPropagation()">
+      <div class="form-modal-head">
+        <h3 id="dCatModalTitle">دسته‌بندی جدید</h3>
+        <button type="button" class="close-plain" onclick="closeModal('dashCatModal')">✕</button>
+      </div>
+
+      <form id="dCatForm" onsubmit="saveDashCatForm(event)">
+        <input type="hidden" id="dcId" />
+        <div class="field-group">
+          <label class="field-label" for="dcTitle">نام دسته‌بندی *</label>
+          <input id="dcTitle" class="input" type="text" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="dcSub">زیرعنوان کوتاه</label>
+          <input id="dcSub" class="input" type="text" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">آیکون</label>
+          <div class="icon-picker" id="dIconPicker"></div>
+        </div>
+
+        <div class="form-modal-footer">
+          <button type="button" id="dcDeleteBtn" class="btn btn-danger btn-sm" style="display:none;" onclick="deleteDashCat()">حذف</button>
+          <div style="display:flex; gap:8px; margin-right:auto;">
+            <button type="button" class="btn btn-outline" onclick="closeModal('dashCatModal')">انصراف</button>
+            <button type="submit" class="btn btn-primary">ذخیره</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const TORANJ_DIVIDER = `<svg viewBox="0 0 360 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <!-- Left & right ornamental lines --> <path d="M6 23 H102 M258 23 H354" stroke="#189B9C" stroke-width="1.4" stroke-opacity="0.55" stroke-linecap="round"/> <circle cx="6" cy="23" r="2.8" fill="#189B9C"/> <circle cx="354" cy="23" r="2.8" fill="#189B9C"/> <!-- Left Boteh Jegheh leaning inward --> <path d="M126 11 C134 11 138 17 134 22 C142 24 146 31 140 36 C133 41 120 38 114 31 C108 24 111 14 120 12 C123 11 124 11 126 11 Z" fill="#20B2B2" fill-opacity="0.22" stroke="#0B4B52" stroke-width="1.6"/> <circle cx="126" cy="25" r="2.4" fill="#0B4B52"/> <!-- Right Boteh Jegheh mirrored --> <path d="M234 11 C226 11 222 17 226 22 C218 24 214 31 220 36 C227 41 240 38 246 31 C252 24 249 14 240 12 C237 11 236 11 234 11 Z" fill="#20B2B2" fill-opacity="0.22" stroke="#0B4B52" stroke-width="1.6"/> <circle cx="234" cy="25" r="2.4" fill="#0B4B52"/> <!-- Center Persian Toranj / Shamsa Medallion --> <path d="M180 4 C190 12 204 16 212 23 C204 30 190 34 180 42 C170 34 156 30 148 23 C156 16 170 12 180 4 Z" fill="#E3F5F5" stroke="#0B4B52" stroke-width="1.8" stroke-linejoin="round"/> <path d="M180 11 C186 16 194 19 199 23 C194 27 186 30 180 35 C174 30 166 27 161 23 C166 19 174 16 180 11 Z" fill="#20B2B2" fill-opacity="0.35" stroke="#158F91" stroke-width="1.3"/> <circle cx="180" cy="23" r="4" fill="#0B4B52"/> <!-- Eslimi curls connecting medallion to Botehs --> <path d="M102 23 C106 16 110 13 115 14 M258 23 C254 16 250 13 245 14" stroke="#158F91" stroke-width="1.4" stroke-linecap="round"/> </svg>`;
+    const CARD_BOTEH = `<svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <path d="M24 4 C31 4 35 10 31 16 C36 20 37 29 31 35 C25 40 15 39 10 33 C5 27 7 18 14 13 C18 10 19 4 24 4 Z" fill="#20B2B2" fill-opacity="0.18" stroke="#158F91" stroke-width="1.6"/> <path d="M22 15 C27 18 29 24 26 29 C23 33 17 33 14 29 C12 25 14 19 19 16 Z" fill="#0B4B52" fill-opacity="0.16" stroke="#0B4B52" stroke-width="1.1"/> <circle cx="20" cy="24" r="2" fill="#0B4B52"/> </svg>`;
+
+    const ICONS = {
+      coffee: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>',
+      milk: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8"/><path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2"/><path d="M7 15a6.472 6.472 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/></svg>',
+      tea: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+      breakfast: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2"/><path d="M12 19v2"/></svg>',
+      cold: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l-1 18a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2L8 2Z"/><path d="M6 2h12"/><path d="M12 2v4"/><path d="M9 11h6"/></svg>',
+      cake: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>'
+    };
+
+    const DEFAULT_MENU = {
+  "categories": [
+    {
+      "id": "coffee",
+      "titleFa": "لاین قهوه",
+      "subFa": "عصاره‌گیری تازه و تخصصی",
+      "iconKey": "coffee",
+      "sortOrder": 1
+    },
+    {
+      "id": "milk",
+      "titleFa": "لاین شیر",
+      "subFa": "نوشیدنی‌های گرم، مقوی و مخملی",
+      "iconKey": "milk",
+      "sortOrder": 2
+    },
+    {
+      "id": "tea",
+      "titleFa": "لاین چای و دمنوش",
+      "subFa": "دم‌نوش‌های طبیعی و چای‌های اصیل",
+      "iconKey": "tea",
+      "sortOrder": 3
+    },
+    {
+      "id": "breakfast",
+      "titleFa": "صبحانه",
+      "subFa": "صبحانه‌های گرم تابه‌ای و تست‌های تازه",
+      "iconKey": "breakfast",
+      "sortOrder": 4
+    }
+  ],
+  "items": [
+    {
+      "id": "espresso-single",
+      "category": "coffee",
+      "nameFa": "اسپرسو تک",
+      "subFa": "تک‌شات خالص و غلیظ",
+      "price": 90,
+      "badge": "کلاسیک",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/19026101/pexels-photo-19026101.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "عصاره‌گیری دقیق از دانه‌های برشته‌شده با کرمای طلایی، عطر غلیظ و پایان‌طعم ماندگار.",
+      "intensity": 85,
+      "sweetness": 10,
+      "caffeine": 80,
+      "notes": [
+        "کرمای طلایی",
+        "عطر برشته",
+        "تازه‌آسیاب"
+      ],
+      "pairing": "ترکیب عالی در کنار تست بادام زمینی برای شروعی پرانرژی.",
+      "moods": [
+        "energy"
+      ],
+      "sortOrder": 1
+    },
+    {
+      "id": "espresso-double",
+      "category": "coffee",
+      "nameFa": "اسپرسو دبل",
+      "subFa": "دو شات خالص و پرانرژی",
+      "price": 110,
+      "badge": "پرفروش",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/14982157/pexels-photo-14982157.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "دو شات خالص اسپرسو با غلظت سنگین و گیرایی بالا؛ انتخاب اول عاشقان قهوه واقعی.",
+      "intensity": 98,
+      "sweetness": 10,
+      "caffeine": 96,
+      "notes": [
+        "غلظت بالا",
+        "کافئین قوی",
+        "رست متعادل"
+      ],
+      "pairing": "همراهی فوق‌العاده با تست شکلات برای تعادل تلخی و شیرینی.",
+      "moods": [
+        "energy"
+      ],
+      "sortOrder": 2
+    },
+    {
+      "id": "americano",
+      "category": "coffee",
+      "nameFa": "آمریکانو",
+      "subFa": "قهوه دم‌آوری‌شده سبک و شفاف",
+      "price": 130,
+      "badge": "",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/15389639/pexels-photo-15389639.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "اسپرسوی تازه‌عصاره‌گیری‌شده ترکیب با آب داغ تصفیه‌شده؛ سبک، شفاف و مناسب نوشیدن طولانی.",
+      "intensity": 68,
+      "sweetness": 10,
+      "caffeine": 82,
+      "notes": [
+        "شفاف و سبک",
+        "بدون شیر",
+        "عطر خالص قهوه"
+      ],
+      "pairing": "بهترین همراه برای مطالعه، کار روزمره و صبحانه گرم.",
+      "moods": [
+        "energy"
+      ],
+      "sortOrder": 3
+    },
+    {
+      "id": "latte",
+      "category": "coffee",
+      "nameFa": "لاته",
+      "subFa": "اسپرسو با شیر مخملی",
+      "price": 230,
+      "badge": "محبوب آرما",
+      "featured": true,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/34994685/pexels-photo-34994685.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "هماهنگی لطیف اسپرسو با شیر گرم بخارداده‌شده و لایه نازک فوم ابریشمی با نقش اختصاصی.",
+      "intensity": 55,
+      "sweetness": 40,
+      "caffeine": 60,
+      "notes": [
+        "بافت مخملی",
+        "فوم ابریشمی",
+        "ملایم و خوش‌عطر"
+      ],
+      "pairing": "انتخابی بی‌رقیب کنار تست شکلات در یک عصر آرام.",
+      "moods": [
+        "cozy",
+        "energy"
+      ],
+      "sortOrder": 4
+    },
+    {
+      "id": "mocha",
+      "category": "coffee",
+      "nameFa": "موکا",
+      "subFa": "ترکیب قهوه و شکلات غلیظ",
+      "price": 250,
+      "badge": "شکلاتی",
+      "featured": true,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/17506134/pexels-photo-17506134.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "پیوند دلنشین اسپرسوی غلیظ، شکلات تلخ مخملی و شیر بخارداده‌شده با عطری فراموش‌نشدنی.",
+      "intensity": 70,
+      "sweetness": 72,
+      "caffeine": 62,
+      "notes": [
+        "شکلات غلیظ",
+        "اسپرسو",
+        "فوم شیر گرم"
+      ],
+      "pairing": "لذت دوچندان برای علاقه‌مندان به ترکیب قهوه و شکلات.",
+      "moods": [
+        "energy",
+        "luxury"
+      ],
+      "sortOrder": 5
+    },
+    {
+      "id": "cappuccino",
+      "category": "coffee",
+      "nameFa": "کاپوچینو",
+      "subFa": "اسپرسو و فوم شیر پرحجم",
+      "price": 220,
+      "badge": "",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/10692898/pexels-photo-10692898.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "تعادل اصیل میان اسپرسو، شیر گرم و تاجی غنی و پرحجم از فوم لطیف شیر.",
+      "intensity": 72,
+      "sweetness": 32,
+      "caffeine": 68,
+      "notes": [
+        "فوم غنی",
+        "تعادل قهوه و شیر",
+        "کلاسیک"
+      ],
+      "pairing": "گزینه‌ای ایده‌آل برای صبحانه همراه با تست بادام زمینی.",
+      "moods": [
+        "energy"
+      ],
+      "sortOrder": 6
+    },
+    {
+      "id": "hot-chocolate",
+      "category": "coffee",
+      "nameFa": "هات چاکلت",
+      "subFa": "شکلات داغ غلیظ و گرم",
+      "price": 250,
+      "badge": "پرطرفدار",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/14704654/pexels-photo-14704654.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "شکلات داغ غلیظ و خامه‌ای با بافت مخملی که حس گرما و آرامش را به لحظه‌هایتان می‌آورد.",
+      "intensity": 75,
+      "sweetness": 82,
+      "caffeine": 18,
+      "notes": [
+        "بافت غلیظ",
+        "کاکائو اصیل",
+        "گرم و دلچسب"
+      ],
+      "pairing": "نوشیدنی محبوب روزهای خنک و دورهمی‌های صمیمی.",
+      "moods": [
+        "cozy",
+        "luxury"
+      ],
+      "sortOrder": 7
+    },
+    {
+      "id": "nescafe",
+      "category": "coffee",
+      "nameFa": "نسکافه",
+      "subFa": "قهوه گرم و ملایم",
+      "price": 200,
+      "badge": "",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/10186611/pexels-photo-10186611.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "قهوه فوری خوش‌عطر با طعمی آشنا، گرم و متعادل برای یک استراحت دلپذیر.",
+      "intensity": 50,
+      "sweetness": 48,
+      "caffeine": 52,
+      "notes": [
+        "ملایم و گرم",
+        "طعم کلاسیک",
+        "سبک"
+      ],
+      "pairing": "همراهی ساده و دلنشین در کنار تست شکلات.",
+      "moods": [
+        "cozy"
+      ],
+      "sortOrder": 8
+    },
+    {
+      "id": "milk-cocoa",
+      "category": "milk",
+      "nameFa": "شیر کاکائو",
+      "subFa": "شیر گرم با پودر کاکائو",
+      "price": 240,
+      "badge": "",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/28445280/pexels-photo-28445280.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "شیر تازه گرم‌شده با پودر کاکائوی مرغوب، لطیف و سرشار از حس نوستالژی دلنشین.",
+      "intensity": 55,
+      "sweetness": 68,
+      "caffeine": 12,
+      "notes": [
+        "شیر تازه",
+        "کاکائو مرغوب",
+        "بافت سبک"
+      ],
+      "pairing": "ترکیب عالی با تست بادام زمینی برای یک میان‌وعده مقوی.",
+      "moods": [
+        "cozy"
+      ],
+      "sortOrder": 1
+    },
+    {
+      "id": "milk-chocolate",
+      "category": "milk",
+      "nameFa": "شیر شکلات",
+      "subFa": "شیر مخملی با شکلات ذوب‌شده",
+      "price": 260,
+      "badge": "شکلات واقعی",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/17506136/pexels-photo-17506136.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "شیر گرم و مخملی آمیخته با شکلات ذوب‌شده، با عمق طعم بیشتر و لطافت کرمی بی‌نظیر.",
+      "intensity": 72,
+      "sweetness": 78,
+      "caffeine": 15,
+      "notes": [
+        "شکلات ذوب‌شده",
+        "بافت کرمی",
+        "شیر گرم"
+      ],
+      "pairing": "انتخاب رویایی شکلات‌دوستان بدون تلخی قهوه.",
+      "moods": [
+        "luxury"
+      ],
+      "sortOrder": 2
+    },
+    {
+      "id": "milk-pistachio",
+      "category": "milk",
+      "nameFa": "شیر پسته",
+      "subFa": "مقوی و مجلسی با پسته اعلا",
+      "price": 280,
+      "badge": "ویژه آرما",
+      "featured": true,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/28893064/pexels-photo-28893064.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "ترکیب مجلسی و مقوی شیر داغ بخارداده‌شده با طعم اصیل پسته اعلا؛ امضای خوش‌طعم کافه آرما.",
+      "intensity": 76,
+      "sweetness": 64,
+      "caffeine": 0,
+      "notes": [
+        "پسته اعلا",
+        "بدون کافئین",
+        "مقوی و مجلسی"
+      ],
+      "pairing": "یک نوشیدنی کامل و خاص که به تنهایی تمام توجه‌ها را جلب می‌کند.",
+      "moods": [
+        "luxury",
+        "cozy"
+      ],
+      "sortOrder": 3
+    },
+    {
+      "id": "milk-hazelnut",
+      "category": "milk",
+      "nameFa": "شیر فندق",
+      "subFa": "شیر داغ با عطر فندق برشته",
+      "price": 280,
+      "badge": "ویژه آرما",
+      "featured": true,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/15082978/pexels-photo-15082978.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "عطر گرم فندق برشته‌شده در بافت ابریشمی شیر داغ؛ نرم، معطر و بسیار دلنشین.",
+      "intensity": 70,
+      "sweetness": 66,
+      "caffeine": 0,
+      "notes": [
+        "فندق برشته",
+        "بدون کافئین",
+        "عطر گرم"
+      ],
+      "pairing": "در کنار تست شکلات یک ترکیب فندقی-شکلاتی بی‌نظیر می‌سازد.",
+      "moods": [
+        "luxury"
+      ],
+      "sortOrder": 4
+    },
+    {
+      "id": "milk-honey",
+      "category": "milk",
+      "nameFa": "شیر عسل",
+      "subFa": "شیر گرم با عسل طبیعی",
+      "price": 180,
+      "badge": "طبیعی",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/3772492/pexels-photo-3772492.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "شیر داغ تازه شیرین‌شده با عسل طبیعی معطر؛ آرام‌بخش، مقوی و سرشار از حس طراوت.",
+      "intensity": 45,
+      "sweetness": 62,
+      "caffeine": 0,
+      "notes": [
+        "عسل طبیعی",
+        "آرام‌بخش",
+        "بدون کافئین"
+      ],
+      "pairing": "عالی برای شب‌های آرام و در کنار تست بادام زمینی.",
+      "moods": [
+        "cozy",
+        "luxury"
+      ],
+      "sortOrder": 5
+    },
+    {
+      "id": "karak-tea",
+      "category": "tea",
+      "nameFa": "چای کرک",
+      "subFa": "چای اصیل، شیر غلیظ و هل",
+      "price": 250,
+      "badge": "پیشنهاد باریستا",
+      "featured": true,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/5946616/pexels-photo-5946616.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "چای اصیل دم‌کشیده با شیر غلیظ و عطر دل‌انگیز هل و ادویه‌های گرم؛ مخملی، معطر و پرانرژی.",
+      "intensity": 82,
+      "sweetness": 68,
+      "caffeine": 50,
+      "notes": [
+        "هل معطر",
+        "شیر غلیظ",
+        "طبع گرم"
+      ],
+      "pairing": "بهترین انتخاب برای دورهمی‌های عصرانه و گفتگوهای صمیمی.",
+      "moods": [
+        "luxury",
+        "cozy"
+      ],
+      "sortOrder": 1
+    },
+    {
+      "id": "masala-tea",
+      "category": "tea",
+      "nameFa": "چای ماسالا",
+      "subFa": "چای شیری ادویه‌دار و گرمابخش",
+      "price": 250,
+      "badge": "ادویه‌ای",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/5946623/pexels-photo-5946623.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "آمیزه‌ای گرمابخش از چای، شیر، دارچین، زنجبیل، هل و میخک با عطری پیچیده و نشاط‌آور.",
+      "intensity": 84,
+      "sweetness": 62,
+      "caffeine": 48,
+      "notes": [
+        "دارچین و زنجبیل",
+        "ادویه معطر",
+        "گرمابخش"
+      ],
+      "pairing": "عالی برای رفع خستگی و تقویت انرژی در میانه روز.",
+      "moods": [
+        "luxury",
+        "cozy"
+      ],
+      "sortOrder": 2
+    },
+    {
+      "id": "green-tea",
+      "category": "tea",
+      "nameFa": "چای سبز",
+      "subFa": "دم‌نوش شفاف و سرشار از طراوت",
+      "price": 100,
+      "badge": "سبک",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/29050880/pexels-photo-29050880.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "برگ‌های تازه چای سبز دم‌کشیده در دمای استاندارد؛ شفاف، گیاهی و سرشار از طراوت.",
+      "intensity": 42,
+      "sweetness": 0,
+      "caffeine": 30,
+      "notes": [
+        "آنتی‌اکسیدان بالا",
+        "طعم گیاهی شفاف",
+        "سبک و سالم"
+      ],
+      "pairing": "مناسب برای لحظاتی که به یک نوشیدنی سبک و خالص نیاز دارید.",
+      "moods": [
+        "cozy"
+      ],
+      "sortOrder": 3
+    },
+    {
+      "id": "sour-tea",
+      "category": "tea",
+      "nameFa": "چای ترش",
+      "subFa": "دمنوش یاقوتی با طعم ملس",
+      "price": 100,
+      "badge": "یاقوتی",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/38293154/pexels-photo-38293154.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "دمنوش خوش‌رنگ گل چای ترش با طعم ملس، شاداب و بدون کافئین؛ چشم‌نواز و نشاط‌آور.",
+      "intensity": 64,
+      "sweetness": 18,
+      "caffeine": 0,
+      "notes": [
+        "رنگ یاقوتی طبیعی",
+        "طعم ملس",
+        "بدون کافئین"
+      ],
+      "pairing": "انتخابی متفاوت و بانشاط برای استراحت میانه روز.",
+      "moods": [
+        "cozy"
+      ],
+      "sortOrder": 4
+    },
+    {
+      "id": "relax-tea",
+      "category": "tea",
+      "nameFa": "چای آرامش",
+      "subFa": "ترکیب گیاهان معطر آرام‌بخش",
+      "price": 100,
+      "badge": "آرام‌بخش",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/7383502/pexels-photo-7383502.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "ترکیب گل‌های آرام‌بخش و گیاهان معطر دم‌کشیده برای آرام کردن ذهن و رها شدن از شلوغی روز.",
+      "intensity": 38,
+      "sweetness": 10,
+      "caffeine": 0,
+      "notes": [
+        "بابونه و گیاهان معطر",
+        "ضد استرس",
+        "بدون کافئین"
+      ],
+      "pairing": "پیشنهاد ویژه برای ساعات پایانی روز و مطالعه‌ای آرام.",
+      "moods": [
+        "cozy"
+      ],
+      "sortOrder": 5
+    },
+    {
+      "id": "black-tea",
+      "category": "tea",
+      "nameFa": "چای سیاه",
+      "subFa": "چای ایرانی خوش‌عطر و تازه‌دم",
+      "price": 100,
+      "badge": "تازه‌دم",
+      "featured": false,
+      "available": true,
+      "isFood": false,
+      "img": "https://images.pexels.com/photos/31959376/pexels-photo-31959376.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "چای ایرانی خوش‌رنگ و معطر، تازه‌دم با عطر اصیل و دلنشین؛ بهترین همراه صبحانه‌های گرم.",
+      "intensity": 62,
+      "sweetness": 0,
+      "caffeine": 45,
+      "notes": [
+        "خوش‌عطر",
+        "تازه‌دم",
+        "اصیل ایرانی"
+      ],
+      "pairing": "همراه کلاسیک املت مخصوص، پنیر برشته و نیمرو.",
+      "moods": [
+        "cozy",
+        "breakfast"
+      ],
+      "sortOrder": 6
+    },
+    {
+      "id": "special-omelette",
+      "category": "breakfast",
+      "nameFa": "املت مخصوص",
+      "subFa": "تابه‌ای داغ با گوجه تازه و ادویه مخصوص",
+      "price": 350,
+      "badge": "ویژه صبحانه",
+      "featured": true,
+      "available": true,
+      "isFood": true,
+      "img": "https://images.pexels.com/photos/37556579/pexels-photo-37556579.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "املت تازه و جاافتاده با گوجه‌فرنگی رسیده، ادویه مخصوص کافه آرما و تخم‌مرغ تازه، سرو شده داغ.",
+      "intensity": 86,
+      "sweetness": 25,
+      "caffeine": 90,
+      "notes": [
+        "گوجه تازه",
+        "ادویه مخصوص",
+        "سرو داغ"
+      ],
+      "pairing": "لذت کلاسیک در کنار چای سیاه تازه‌دم.",
+      "moods": [
+        "breakfast"
+      ],
+      "sortOrder": 1
+    },
+    {
+      "id": "panir-bereshte",
+      "category": "breakfast",
+      "nameFa": "پنیر برشته",
+      "subFa": "صبحانه اصیل ایرانی با کره و سبزی معطر",
+      "price": 350,
+      "badge": "سنتی و گرم",
+      "featured": false,
+      "available": true,
+      "isFood": true,
+      "img": "https://images.pexels.com/photos/30855418/pexels-photo-30855418.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "پنیر تفت‌داده‌شده در کره معطر همراه با سبزیجات معطر و طعم اصیل صبحانه‌های ایرانی، سرو شده داغ.",
+      "intensity": 80,
+      "sweetness": 20,
+      "caffeine": 85,
+      "notes": [
+        "کره معطر",
+        "سبزیجات تازه",
+        "طعم اصیل"
+      ],
+      "pairing": "ترکیبی فوق‌العاده در کنار چای سیاه یا چای کرک.",
+      "moods": [
+        "breakfast"
+      ],
+      "sortOrder": 2
+    },
+    {
+      "id": "nimroo",
+      "category": "breakfast",
+      "nameFa": "نیمرو",
+      "subFa": "تخم‌مرغ تازه پخته‌شده در کره طبیعی",
+      "price": 350,
+      "badge": "تازه‌پز",
+      "featured": false,
+      "available": true,
+      "isFood": true,
+      "img": "https://images.pexels.com/photos/6294467/pexels-photo-6294467.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "تخم‌مرغ تازه پخته‌شده در کره با زرده لطیف و عطر فلفل سیاه تازه‌آسیاب، سرو شده داغ.",
+      "intensity": 70,
+      "sweetness": 10,
+      "caffeine": 82,
+      "notes": [
+        "تخم‌مرغ تازه",
+        "کره طبیعی",
+        "پخت دقیق"
+      ],
+      "pairing": "شروعی ساده و مقوی کنار چای سیاه یا آمریکانو.",
+      "moods": [
+        "breakfast"
+      ],
+      "sortOrder": 3
+    },
+    {
+      "id": "sausage-egg",
+      "category": "breakfast",
+      "nameFa": "سوسیس تخم مرغ",
+      "subFa": "صبحانه کامل تابه‌ای و سیرکننده",
+      "price": 350,
+      "badge": "پرطرفدار",
+      "featured": false,
+      "available": true,
+      "isFood": true,
+      "img": "https://images.pexels.com/photos/10794158/pexels-photo-10794158.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "برش‌های طلایی‌شده سوسیس مرغوب در کنار تخم‌مرغ تازه و ادویه‌های معطر؛ یک صبحانه کامل و سیرکننده.",
+      "intensity": 90,
+      "sweetness": 15,
+      "caffeine": 95,
+      "notes": [
+        "سوسیس مرغوب",
+        "سرو داغ در تابه",
+        "صبحانه کامل"
+      ],
+      "pairing": "بسیار دلچسب در کنار چای سیاه ایرانی یا اسپرسو.",
+      "moods": [
+        "breakfast"
+      ],
+      "sortOrder": 4
+    },
+    {
+      "id": "toast-peanut",
+      "category": "breakfast",
+      "nameFa": "تست بادام زمینی",
+      "subFa": "نان تست طلایی با کره بادام‌زمینی",
+      "price": 350,
+      "badge": "انرژی‌زا",
+      "featured": false,
+      "available": true,
+      "isFood": true,
+      "img": "https://images.pexels.com/photos/6659683/pexels-photo-6659683.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "نان تست برشته و طلایی با لایه‌ای غنی از کره بادام‌زمینی مقوی؛ شروعی سالم و خوش‌طعم.",
+      "intensity": 68,
+      "sweetness": 52,
+      "caffeine": 80,
+      "notes": [
+        "نان تست طلایی",
+        "کره بادام‌زمینی",
+        "مقوی"
+      ],
+      "pairing": "ترکیب عالی در کنار کاپوچینو، آمریکانو یا شیر عسل.",
+      "moods": [
+        "breakfast",
+        "energy"
+      ],
+      "sortOrder": 5
+    },
+    {
+      "id": "toast-chocolate",
+      "category": "breakfast",
+      "nameFa": "تست شکلات",
+      "subFa": "نان تست گرم با کرم شکلات فندقی",
+      "price": 350,
+      "badge": "شیرین و گرم",
+      "featured": false,
+      "available": true,
+      "isFood": true,
+      "img": "https://images.pexels.com/photos/6966407/pexels-photo-6966407.jpeg?auto=compress&cs=tinysrgb&w=600",
+      "desc": "نان تست گرم و ترد همراه با کرم شکلات فندقی مخملی؛ صبحانه و میان‌وعده‌ای وسوسه‌انگیز.",
+      "intensity": 74,
+      "sweetness": 86,
+      "caffeine": 75,
+      "notes": [
+        "نان تست گرم",
+        "کرم شکلات فندقی",
+        "ترد و مخملی"
+      ],
+      "pairing": "همراهی بی‌نظیر با اسپرسو دبل یا لاته.",
+      "moods": [
+        "breakfast"
+      ],
+      "sortOrder": 6
+    }
+  ]
+};
+
+    let MENU_DATA = { categories: [], items: [] };
+    let currentActiveCat = '';
+    let dashFilterCat = 'all';
+    let dashIconKey = 'coffee';
+    let adminToken = sessionStorage.getItem('arma_dash_token') || '';
+
+    function isDashboardRoute() {
+      const p = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      return p === '/dashboard' || p === '/admin' || p === '/admin.html' || window.location.hash === '#dashboard';
+    }
+
+    function toFa(val) {
+      const digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(val).replace(/\d/g, d => digits[d]);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function resolveImgSrc(rawUrl, title) {
+      if (!rawUrl) return fallbackImgSvg(title);
+      if (rawUrl.startsWith('/uploads/') || rawUrl.startsWith('uploads/')) {
+        const sep = rawUrl.includes('?') ? '&' : '?';
+        return `${rawUrl}${sep}v=${Date.now()}`;
+      }
+      return rawUrl;
+    }
+
+    function fallbackImgSvg(title) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#20B2B2"/><stop offset="100%" stop-color="#0B4B52"/></linearGradient></defs>
+        <rect width="400" height="400" fill="url(#g)"/>
+        <rect x="24" y="24" width="352" height="352" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2"/>
+        <text x="200" y="188" text-anchor="middle" fill="#FFFFFF" font-family="Vazirmatn,Tahoma,sans-serif" font-size="34" font-weight="800">کافه آرما</text>
+        <text x="200" y="242" text-anchor="middle" fill="#E6F6F6" font-family="Vazirmatn,Tahoma,sans-serif" font-size="20">${title || 'کافه آرما'}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function copyAddress() {
+      const addr = 'شاهین‌شهر، سعدی شمالی، خیابان خواجه عبدالله انصاری - کافه آرما';
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr);
+      showToast('نشانی کافه آرما کپی شد');
+    }
+
+    // ============================================================
+    // ارتباط با سرور پایتون (/api/menu و /api/upload)
+    // ============================================================
+    async function fetchMenuFromServer() {
+      try {
+        const res = await fetch('/api/menu', { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.ok && Array.isArray(json.categories) && Array.isArray(json.items)) {
+            return { categories: json.categories, items: json.items };
+          }
+        }
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(DEFAULT_MENU));
+    }
+
+    async function saveMenuToServer() {
+      const headers = { 'Content-Type': 'application/json' };
+      if (adminToken) headers['Authorization'] = 'Bearer ' + adminToken;
+      const res = await fetch('/api/menu', {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(MENU_DATA)
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        adminToken = '';
+        sessionStorage.removeItem('arma_dash_token');
+        showDashLogin();
+        throw new Error('نشست پایان یافت؛ دوباره پسورد را وارد کنید.');
+      }
+      if (!res.ok || !json.ok) {
+        throw new Error(json.error || 'خطا در ذخیره روی سرور');
+      }
+    }
+
+    // ============================================================
+    // اسکرول و رندر منوی مشتریان
+    // ============================================================
+    function centerPillHorizontally(pill) {
+      const nav = document.getElementById('catNav');
+      if (!nav || !pill) return;
+      const navRect = nav.getBoundingClientRect();
+      const pillRect = pill.getBoundingClientRect();
+      const delta = (pillRect.left + pillRect.width / 2) - (navRect.left + navRect.width / 2);
+      if (Math.abs(delta) > 4) nav.scrollBy({ left: delta, behavior: 'smooth' });
+    }
+
+    function jumpToSection(sectionId) {
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput.value.trim() !== '') {
+        searchInput.value = '';
+        document.getElementById('searchClear').classList.remove('show');
+        renderCustomerMenu('');
+      }
+      const el = document.getElementById(sectionId);
+      if (!el) return;
+      const sticky = document.getElementById('stickyBar');
+      const offset = (sticky ? sticky.offsetHeight : 96) + 12;
+      const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      setActivePill(sectionId, true);
+    }
+
+    function smoothScrollToId(e, id) {
+      e.preventDefault();
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.pageYOffset - 24;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
+    function setActivePill(sectionId, shouldCenter = false) {
+      if (currentActiveCat === sectionId && !shouldCenter) return;
+      currentActiveCat = sectionId;
+      document.querySelectorAll('.cat-pill').forEach(p => {
+        const isMatch = p.dataset.target === sectionId;
+        p.classList.toggle('active', isMatch);
+        if (isMatch && shouldCenter) centerPillHorizontally(p);
+      });
+    }
+
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        scrollTicking = false;
+        const backBtn = document.getElementById('backTop');
+        if (backBtn) backBtn.classList.toggle('visible', window.pageYOffset > 420);
+
+        const sections = document.querySelectorAll('[data-cat-section]');
+        if (!sections.length) return;
+        const sticky = document.getElementById('stickyBar');
+        const threshold = (sticky ? sticky.offsetHeight : 100) + 48;
+        let activeId = sections[0].getAttribute('data-cat-section');
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= threshold) {
+            activeId = sections[i].getAttribute('data-cat-section');
+          }
+        }
+        if ((window.innerHeight + window.pageYOffset) >= (document.documentElement.scrollHeight - 40)) {
+          activeId = sections[sections.length - 1].getAttribute('data-cat-section');
+        }
+        if (activeId !== currentActiveCat) setActivePill(activeId, true);
+      });
+    }, { passive: true });
+
+    function renderCategoryNav() {
+      const nav = document.getElementById('catNav');
+      nav.innerHTML = MENU_DATA.categories.map((cat, idx) => {
+        const cnt = MENU_DATA.items.filter(i => i.category === cat.id).length;
+        return `<button type="button" class="cat-pill ${idx === 0 ? 'active' : ''}" data-target="cat-${cat.id}" onclick="jumpToSection('cat-${cat.id}')"><span>${cat.titleFa}</span><span class="cat-count">${toFa(cnt)}</span></button>`;
+      }).join('');
+      if (MENU_DATA.categories.length) currentActiveCat = 'cat-' + MENU_DATA.categories[0].id;
+    }
+
+    function renderFeatured() {
+      const track = document.getElementById('featuredTrack');
+      const picks = MENU_DATA.items.filter(i => i.featured && i.available !== false);
+      if (!picks.length) { track.style.display = 'none'; return; }
+      track.style.display = 'flex';
+      track.innerHTML = picks.map(item => `
+        <article class="featured-card" onclick="openDetailModal('${item.id}')">
+          <img src="${resolveImgSrc(item.img, item.nameFa)}" alt="${item.nameFa}" loading="eager" onerror="this.onerror=null;this.src=fallbackImgSvg('${item.nameFa}')" />
+          <div class="featured-overlay">
+            <span class="featured-tag">${item.badge || 'ویژه آرما'}</span>
+            <div>
+              <span class="featured-sub">${item.subFa || ''}</span>
+              <div class="featured-name">${item.nameFa}</div>
+              <div class="featured-bottom"><span>${toFa(item.price)}<small>هزار تومان</small></span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg></div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderCustomerMenu(searchQuery = '') {
+      const root = document.getElementById('menuRoot');
+      const q = searchQuery.trim().toLowerCase();
+      let totalMatches = 0;
+
+      const sectionsHtml = MENU_DATA.categories.map((cat, idx) => {
+        const items = MENU_DATA.items.filter(item => {
+          if (item.category !== cat.id) return false;
+          if (!q) return true;
+          return (
+            (item.nameFa || '').toLowerCase().includes(q) ||
+            (item.subFa || '').toLowerCase().includes(q) ||
+            (item.desc || '').toLowerCase().includes(q) ||
+            (item.notes || []).some(n => n.toLowerCase().includes(q))
+          );
+        });
+        if (!items.length) return '';
+        totalMatches += items.length;
+
+        const cardsHtml = items.map(item => {
+          const isOn = item.available !== false;
+          const badgeHtml = !isOn ? '<span class="dish-tag soldout">ناموجود</span>' : (item.badge ? `<span class="dish-tag">${item.badge}</span>` : '');
+          const priceHtml = isOn
+            ? `<div class="price-pill"><span class="price-num">${toFa(item.price)}</span><span class="price-unit">هزار تومان</span></div>`
+            : `<div class="price-pill soldout-pill">فعلاً ناموجود</div>`;
+          return `
+            <article class="dish-card ${isOn ? '' : 'unavailable'}" onclick="openDetailModal('${item.id}')">
+              <div class="card-boteh-mark">${CARD_BOTEH}</div>
+              <div class="dish-thumb">
+                ${badgeHtml}
+                <img src="${resolveImgSrc(item.img, item.nameFa)}" alt="${item.nameFa}" loading="lazy" onerror="this.onerror=null;this.src=fallbackImgSvg('${item.nameFa}')" />
+              </div>
+              <div class="dish-body">
+                <div>
+                  <h3 class="dish-name">${item.nameFa}</h3>
+                  <p class="dish-desc">${item.desc || item.subFa || ''}</p>
+                </div>
+                <div class="dish-bottom">
+                  ${priceHtml}
+                  <span class="detail-link"><span>جزئیات</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg></span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const dividerHtml = idx > 0 ? `<div class="persian-divider">${TORANJ_DIVIDER}</div>` : '';
+        return `
+          <section class="menu-section" id="cat-${cat.id}" data-cat-section="cat-${cat.id}">
+            ${dividerHtml}
+            <div class="cat-header">
+              <div class="cat-icon">${ICONS[cat.iconKey] || ICONS.coffee}</div>
+              <div><span class="eyebrow-fa">${cat.subFa || ''}</span><h2 class="section-heading">${cat.titleFa}</h2></div>
+              <div class="cat-line"></div>
+              <span class="cat-badge-count">${toFa(items.length)} آیتم</span>
+            </div>
+            <div class="menu-grid">${cardsHtml}</div>
+          </section>
+        `;
+      }).join('');
+
+      root.innerHTML = totalMatches
+        ? sectionsHtml
+        : `<div class="empty-box"><div style="font-size:1rem; font-weight:800; color:var(--arma-petrol); margin-bottom:5px;">آیتمی با عبارت «${searchQuery}» یافت نشد</div><p style="font-size:0.83rem; color:var(--text-body);">عبارت دیگری را جستجو کنید.</p></div>`;
+    }
+
+    function openDetailModal(itemId) {
+      const item = MENU_DATA.items.find(i => i.id === itemId);
+      if (!item) return;
+      const cat = MENU_DATA.categories.find(c => c.id === item.category);
+      const modalImg = document.getElementById('modalImg');
+      modalImg.src = resolveImgSrc(item.img, item.nameFa);
+      modalImg.alt = item.nameFa;
+      modalImg.onerror = () => { modalImg.src = fallbackImgSvg(item.nameFa); };
+
+      document.getElementById('modalCatTag').textContent = cat ? cat.titleFa : '';
+      document.getElementById('modalTitleFa').textContent = item.nameFa;
+      document.getElementById('modalSubFa').textContent = item.subFa || '';
+      document.getElementById('modalDesc').textContent = item.desc || '';
+
+      if (item.available === false) {
+        document.getElementById('modalPriceVal').textContent = 'ناموجود';
+        document.getElementById('modalPriceUnit').textContent = 'فعلاً ارائه نمی‌شود';
+      } else {
+        document.getElementById('modalPriceVal').textContent = toFa(item.price);
+        document.getElementById('modalPriceUnit').textContent = 'هزار تومان';
+      }
+
+      if (item.isFood) {
+        document.getElementById('lblStat1').textContent = 'طعم و عطر';
+        document.getElementById('lblStat2').textContent = 'میزان شیرینی';
+        document.getElementById('lblStat3').textContent = 'سیرکنندگی';
+        document.getElementById('val3').textContent = toFa(item.caffeine) + '٪';
+      } else {
+        document.getElementById('lblStat1').textContent = 'عطر و غلظت';
+        document.getElementById('lblStat2').textContent = 'میزان شیرینی';
+        document.getElementById('lblStat3').textContent = 'سطح کافئین';
+        document.getElementById('val3').textContent = item.caffeine === 0 ? 'بدون کافئین' : toFa(item.caffeine) + '٪';
+      }
+
+      document.getElementById('val1').textContent = toFa(item.intensity) + '٪';
+      document.getElementById('val2').textContent = toFa(item.sweetness) + '٪';
+      document.getElementById('modalNotes').innerHTML = (item.notes || []).map(n => `<span class="note-tag">${n}</span>`).join('');
+
+      const pBox = document.getElementById('modalPairingBox');
+      if (item.pairing) { pBox.style.display = 'flex'; document.getElementById('modalPairing').textContent = item.pairing; }
+      else { pBox.style.display = 'none'; }
+
+      const b1 = document.getElementById('bar1'), b2 = document.getElementById('bar2'), b3 = document.getElementById('bar3');
+      b1.style.width = '0%'; b2.style.width = '0%'; b3.style.width = '0%';
+      document.getElementById('detailModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => setTimeout(() => {
+        b1.style.width = (item.intensity || 0) + '%';
+        b2.style.width = (item.sweetness || 0) + '%';
+        b3.style.width = (item.caffeine || 0) + '%';
+      }, 50));
+    }
+
+    function openSommelierModal() {
+      document.getElementById('sommelierModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      selectMood('energy');
+    }
+
+    function selectMood(mood) {
+      document.querySelectorAll('#moodOptions .mood-btn').forEach(b => b.classList.toggle('active', b.dataset.mood === mood));
+      const matches = MENU_DATA.items.filter(i => i.available !== false && (i.moods || []).includes(mood)).slice(0, 4);
+      document.getElementById('sommelierResults').innerHTML = matches.map(item => `
+        <div class="rec-card" onclick="closeModal('sommelierModal'); openDetailModal('${item.id}')">
+          <img src="${resolveImgSrc(item.img, item.nameFa)}" alt="${item.nameFa}" onerror="this.onerror=null;this.src=fallbackImgSvg('${item.nameFa}')" />
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:800; font-size:0.92rem; color:var(--arma-petrol-dark);">${item.nameFa}</div>
+            <div style="font-size:0.75rem; color:var(--text-body); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.desc || ''}</div>
+          </div>
+          <div style="font-weight:800; font-size:0.84rem; color:var(--arma-turq-deep); white-space:nowrap;">${toFa(item.price)} ت</div>
+        </div>
+      `).join('');
+    }
+
+    // ============================================================
+    // لاجیک داشبورد مدیریت با پسورد
+    // ============================================================
+    function showDashLogin() {
+      document.getElementById('dashLoginScreen').style.display = 'flex';
+      document.getElementById('dashShell').classList.remove('visible');
+    }
+
+    async function showDashShell() {
+      document.getElementById('dashLoginScreen').style.display = 'none';
+      document.getElementById('dashShell').classList.add('visible');
+      MENU_DATA = await fetchMenuFromServer();
+      refreshDashUI();
+    }
+
+    async function handleDashLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('dashLoginErr');
+      const btn = document.getElementById('dashLoginBtn');
+      errEl.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'در حال ورود...';
+
+      try {
+        const password = document.getElementById('dashPassInput').value;
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) {
+          throw new Error(json.error || 'پسورد اشتباه است.');
+        }
+        adminToken = json.token || 'ok';
+        sessionStorage.setItem('arma_dash_token', adminToken);
+        document.getElementById('dashPassInput').value = '';
+        await showDashShell();
+      } catch (err) {
+        errEl.textContent = err.message || 'خطا در ورود';
+        errEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ورود به داشبورد';
+      }
+    }
+
+    async function handleDashLogout() {
+      adminToken = '';
+      sessionStorage.removeItem('arma_dash_token');
+      await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+      showDashLogin();
+      showToast('از داشبورد خارج شدید');
+    }
+
+    function switchDashTab(tab) {
+      document.querySelectorAll('.dash-tab').forEach(t => t.classList.toggle('active', t.dataset.dtab === tab));
+      document.querySelectorAll('.dash-panel').forEach(p => p.classList.toggle('active', p.id === 'dpanel-' + tab));
+    }
+
+    function refreshDashUI() {
+      const total = MENU_DATA.items.length;
+      const avail = MENU_DATA.items.filter(i => i.available !== false).length;
+      document.getElementById('kpiTotal').textContent = toFa(total);
+      document.getElementById('kpiAvail').textContent = toFa(avail);
+      document.getElementById('kpiUnavail').textContent = toFa(total - avail);
+      document.getElementById('kpiCats').textContent = toFa(MENU_DATA.categories.length);
+
+      renderDashFilterChips();
+      renderDashItems();
+      renderDashCategories();
+    }
+
+    function renderDashFilterChips() {
+      const wrap = document.getElementById('dashCatFilter');
+      const chips = [`<button type="button" class="filter-chip ${dashFilterCat === 'all' ? 'active' : ''}" onclick="setDashFilter('all')">همه (${toFa(MENU_DATA.items.length)})</button>`];
+      MENU_DATA.categories.forEach(c => {
+        const cnt = MENU_DATA.items.filter(i => i.category === c.id).length;
+        chips.push(`<button type="button" class="filter-chip ${dashFilterCat === c.id ? 'active' : ''}" onclick="setDashFilter('${c.id}')">${c.titleFa} (${toFa(cnt)})</button>`);
+      });
+      wrap.innerHTML = chips.join('');
+    }
+
+    function setDashFilter(catId) {
+      dashFilterCat = catId;
+      renderDashFilterChips();
+      renderDashItems();
+    }
+
+    function renderDashItems() {
+      const grid = document.getElementById('dashItemsGrid');
+      const q = (document.getElementById('dashSearch').value || '').trim().toLowerCase();
+      const filtered = MENU_DATA.items.filter(item => {
+        if (dashFilterCat !== 'all' && item.category !== dashFilterCat) return false;
+        if (!q) return true;
+        return (item.nameFa || '').toLowerCase().includes(q) || (item.desc || '').toLowerCase().includes(q);
+      });
+
+      grid.innerHTML = filtered.map(item => {
+        const cat = MENU_DATA.categories.find(c => c.id === item.category);
+        const isOn = item.available !== false;
+        return `
+          <article class="dash-item-card ${isOn ? '' : 'is-off'}">
+            <div class="item-card-top">
+              <div class="dash-thumb" onclick="openDashItemModal('${item.id}')">
+                <img src="${resolveImgSrc(item.img, item.nameFa)}" alt="${item.nameFa}" onerror="this.onerror=null;this.src=fallbackImgSvg('${item.nameFa}')" />
+              </div>
+              <div class="item-meta-col">
+                <div class="item-name-line">
+                  <h3>${item.nameFa}</h3>
+                  ${cat ? `<span class="mini-pill">${cat.titleFa}</span>` : ''}
+                  ${item.featured ? '<span class="mini-pill star">ویژه</span>' : ''}
+                  ${!isOn ? '<span class="mini-pill off">ناموجود</span>' : ''}
+                </div>
+                <p class="item-sub-text">${item.desc || item.subFa || ''}</p>
+              </div>
+            </div>
+
+            <div class="item-quick-bar">
+              <div class="quick-price-box">
+                <input type="number" min="0" class="quick-price-input" id="dqp-${item.id}" value="${item.price}" dir="ltr" />
+                <span style="font-size:0.7rem; color:var(--text-muted);">هزار ت</span>
+                <button type="button" class="quick-price-save" onclick="quickSaveDashPrice('${item.id}')">ثبت</button>
+              </div>
+
+              <div class="card-controls">
+                <label class="switch-wrap" onclick="toggleDashAvail('${item.id}')">
+                  <span class="switch ${isOn ? 'on' : ''}"></span>
+                  <span>${isOn ? 'موجود' : 'ناموجود'}</span>
+                </label>
+                <button type="button" class="btn btn-soft btn-sm" onclick="openDashItemModal('${item.id}')">ویرایش</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function quickSaveDashPrice(itemId) {
+      const val = Number(document.getElementById('dqp-' + itemId).value);
+      if (Number.isNaN(val) || val < 0) { showToast('قیمت معتبر نیست'); return; }
+      const item = MENU_DATA.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.price = val;
+      try {
+        await saveMenuToServer();
+        showToast(`قیمت «${item.nameFa}» روی سرور ذخیره شد`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function toggleDashAvail(itemId) {
+      const item = MENU_DATA.items.find(i => i.id === itemId);
+      if (!item) return;
+      item.available = (item.available === false);
+      try {
+        await saveMenuToServer();
+        refreshDashUI();
+        showToast(item.available ? `«${item.nameFa}» موجود شد` : `«${item.nameFa}» ناموجود شد`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function handleLocalPhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const lbl = document.getElementById('dfUploadLabel');
+      lbl.textContent = 'در حال بارگذاری روی سرور...';
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        const headers = {};
+        if (adminToken) headers['Authorization'] = 'Bearer ' + adminToken;
+        const res = await fetch('/api/upload', { method: 'POST', headers, body: fd });
+        const json = await res.json();
+        if (!res.ok || !json.ok || !json.url) {
+          throw new Error(json.error || 'خطا در آپلود عکس');
+        }
+        document.getElementById('dfImgPath').value = json.url;
+        document.getElementById('dfImgPreview').src = json.url;
+        lbl.textContent = 'عکس روی سرور ذخیره شد (تغییر عکس)';
+        showToast('عکس روی سرور ذخیره شد');
+      } catch (err) {
+        showToast(err.message);
+        lbl.textContent = 'بارگذاری عکس لوکال روی سرور';
+      }
+    }
+
+    function updateDashImgPreview() {
+      const p = document.getElementById('dfImgPath').value.trim();
+      document.getElementById('dfImgPreview').src = p || fallbackImgSvg(document.getElementById('dfName').value);
+    }
+
+    function openDashItemModal(itemId = null) {
+      document.getElementById('dfImgFile').value = '';
+      document.getElementById('dfUploadLabel').textContent = 'بارگذاری عکس لوکال روی سرور';
+
+      const sel = document.getElementById('dfCategory');
+      sel.innerHTML = MENU_DATA.categories.map(c => `<option value="${c.id}">${c.titleFa}</option>`).join('');
+
+      const item = itemId ? MENU_DATA.items.find(i => i.id === itemId) : null;
+      document.getElementById('dItemModalTitle').textContent = item ? `ویرایش «${item.nameFa}»` : 'افزودن آیتم جدید';
+      document.getElementById('dfDeleteBtn').style.display = item ? 'inline-flex' : 'none';
+
+      document.getElementById('dfId').value = item ? item.id : '';
+      document.getElementById('dfName').value = item ? item.nameFa : '';
+      document.getElementById('dfCategory').value = item ? item.category : (MENU_DATA.categories[0]?.id || 'coffee');
+      document.getElementById('dfPrice').value = item ? item.price : '';
+      document.getElementById('dfBadge').value = item ? (item.badge || '') : '';
+      document.getElementById('dfSub').value = item ? (item.subFa || '') : '';
+      document.getElementById('dfDesc').value = item ? (item.desc || '') : '';
+      document.getElementById('dfImgPath').value = item ? (item.img || '') : '';
+      document.getElementById('dfImgPreview').src = (item && item.img) ? item.img : fallbackImgSvg(item ? item.nameFa : 'کافه آرما');
+
+      document.getElementById('dfAvailable').checked = item ? (item.available !== false) : true;
+      document.getElementById('dfFeatured').checked = item ? Boolean(item.featured) : false;
+      document.getElementById('dfIsFood').checked = item ? Boolean(item.isFood) : false;
+
+      const iVal = item ? (item.intensity ?? 70) : 70;
+      const sVal = item ? (item.sweetness ?? 40) : 40;
+      const cVal = item ? (item.caffeine ?? 50) : 50;
+      document.getElementById('dfIntensity').value = iVal;
+      document.getElementById('dfSweetness').value = sVal;
+      document.getElementById('dfCaffeine').value = cVal;
+      document.getElementById('doInt').textContent = toFa(iVal) + '٪';
+      document.getElementById('doSwt').textContent = toFa(sVal) + '٪';
+      document.getElementById('doCaf').textContent = toFa(cVal) + '٪';
+
+      document.getElementById('dfNotes').value = item && Array.isArray(item.notes) ? item.notes.join('، ') : '';
+      document.getElementById('dfPairing').value = item ? (item.pairing || '') : '';
+
+      const moods = item && Array.isArray(item.moods) ? item.moods : [];
+      document.querySelectorAll('.dfMood').forEach(cb => { cb.checked = moods.includes(cb.value); });
+
+      document.getElementById('dashItemModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    async function saveDashItemForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById('dfSaveBtn');
+      btn.disabled = true;
+      btn.textContent = 'در حال ذخیره...';
+      try {
+        const existingId = document.getElementById('dfId').value.trim();
+        const id = existingId || ('item-' + Date.now());
+        const notesRaw = document.getElementById('dfNotes').value.trim();
+        const notes = notesRaw ? notesRaw.split(/[،,]/).map(s => s.trim()).filter(Boolean) : [];
+        const moods = Array.from(document.querySelectorAll('.dfMood:checked')).map(cb => cb.value);
+
+        const newItem = {
+          id,
+          category: document.getElementById('dfCategory').value,
+          nameFa: document.getElementById('dfName').value.trim(),
+          subFa: document.getElementById('dfSub').value.trim(),
+          price: Number(document.getElementById('dfPrice').value) || 0,
+          badge: document.getElementById('dfBadge').value.trim(),
+          featured: document.getElementById('dfFeatured').checked,
+          available: document.getElementById('dfAvailable').checked,
+          isFood: document.getElementById('dfIsFood').checked,
+          img: document.getElementById('dfImgPath').value.trim(),
+          desc: document.getElementById('dfDesc').value.trim(),
+          intensity: Number(document.getElementById('dfIntensity').value),
+          sweetness: Number(document.getElementById('dfSweetness').value),
+          caffeine: Number(document.getElementById('dfCaffeine').value),
+          notes,
+          pairing: document.getElementById('dfPairing').value.trim(),
+          moods
+        };
+
+        if (existingId) {
+          const idx = MENU_DATA.items.findIndex(i => i.id === existingId);
+          if (idx > -1) MENU_DATA.items[idx] = newItem;
+        } else {
+          MENU_DATA.items.push(newItem);
+        }
+
+        await saveMenuToServer();
+        refreshDashUI();
+        closeModal('dashItemModal');
+        showToast('تغییرات روی سرور ذخیره شد');
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ذخیره روی سرور';
+      }
+    }
+
+    async function deleteDashItem() {
+      const id = document.getElementById('dfId').value;
+      if (!confirm('آیا این آیتم حذف شود؟')) return;
+      MENU_DATA.items = MENU_DATA.items.filter(i => i.id !== id);
+      try {
+        await saveMenuToServer();
+        refreshDashUI();
+        closeModal('dashItemModal');
+        showToast('آیتم حذف شد');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function renderDashCategories() {
+      const grid = document.getElementById('dashCatGrid');
+      grid.innerHTML = MENU_DATA.categories.map(cat => {
+        const cnt = MENU_DATA.items.filter(i => i.category === cat.id).length;
+        return `
+          <div class="cat-admin-card">
+            <div class="cat-admin-left">
+              <div class="cat-icon-preview">${ICONS[cat.iconKey] || ICONS.coffee}</div>
+              <div>
+                <div style="font-weight:800; font-size:0.98rem; color:var(--arma-petrol-dark);">${cat.titleFa}</div>
+                <div style="font-size:0.77rem; color:var(--text-body);">${cat.subFa || ''} • ${toFa(cnt)} آیتم</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" onclick="openDashCatModal('${cat.id}')">ویرایش</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDashIconPicker() {
+      document.getElementById('dIconPicker').innerHTML = Object.entries(ICONS).map(([k, svg]) => `
+        <button type="button" class="icon-opt ${dashIconKey === k ? 'active' : ''}" onclick="dashIconKey='${k}'; renderDashIconPicker();">${svg}</button>
+      `).join('');
+    }
+
+    function openDashCatModal(catId = null) {
+      const cat = catId ? MENU_DATA.categories.find(c => c.id === catId) : null;
+      document.getElementById('dCatModalTitle').textContent = cat ? `ویرایش «${cat.titleFa}»` : 'دسته‌بندی جدید';
+      document.getElementById('dcId').value = cat ? cat.id : '';
+      document.getElementById('dcTitle').value = cat ? cat.titleFa : '';
+      document.getElementById('dcSub').value = cat ? (cat.subFa || '') : '';
+      dashIconKey = cat ? (cat.iconKey || 'coffee') : 'cold';
+      renderDashIconPicker();
+      document.getElementById('dcDeleteBtn').style.display = cat ? 'inline-flex' : 'none';
+      document.getElementById('dashCatModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    async function saveDashCatForm(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('dcId').value.trim();
+      const id = existingId || ('cat-' + Date.now());
+      const catObj = {
+        id,
+        titleFa: document.getElementById('dcTitle').value.trim(),
+        subFa: document.getElementById('dcSub').value.trim(),
+        iconKey: dashIconKey
+      };
+      if (existingId) {
+        const idx = MENU_DATA.categories.findIndex(c => c.id === existingId);
+        if (idx > -1) MENU_DATA.categories[idx] = catObj;
+      } else {
+        MENU_DATA.categories.push(catObj);
+      }
+      try {
+        await saveMenuToServer();
+        refreshDashUI();
+        closeModal('dashCatModal');
+        showToast('دسته‌بندی ذخیره شد');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function deleteDashCat() {
+      const id = document.getElementById('dcId').value;
+      if (MENU_DATA.items.some(i => i.category === id)) {
+        alert('ابتدا آیتم‌های داخل این دسته‌بندی را حذف یا منتقل کنید.');
+        return;
+      }
+      MENU_DATA.categories = MENU_DATA.categories.filter(c => c.id !== id);
+      try {
+        await saveMenuToServer();
+        refreshDashUI();
+        closeModal('dashCatModal');
+        showToast('دسته‌بندی حذف شد');
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(MENU_DATA, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'arma-menu-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    async function resetMenuOnServer() {
+      if (!confirm('منو به حالت پیش‌فرض بازنشانی شود؟')) return;
+      const headers = {};
+      if (adminToken) headers['Authorization'] = 'Bearer ' + adminToken;
+      const res = await fetch('/api/reset', { method: 'POST', headers });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.ok) {
+        MENU_DATA = { categories: json.categories, items: json.items };
+        refreshDashUI();
+        showToast('منوی پیش‌فرض بازیابی شد');
+      } else {
+        showToast(json.error || 'خطا در بازنشانی');
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      const v = e.target.value;
+      document.getElementById('searchClear').classList.toggle('show', v.length > 0);
+      renderCustomerMenu(v);
+    });
+
+    document.getElementById('searchClear').addEventListener('click', () => {
+      const inp = document.getElementById('searchInput');
+      inp.value = '';
+      document.getElementById('searchClear').classList.remove('show');
+      renderCustomerMenu('');
+      inp.focus();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        ['detailModal', 'sommelierModal', 'dashItemModal', 'dashCatModal'].forEach(closeModal);
+      }
+    });
+
+    function openCustomerView() {
+      history.pushState({}, '', '/');
+      boot();
+    }
+
+    window.addEventListener('popstate', () => {
+      boot();
+    });
+
+    async function boot() {
+      if (isDashboardRoute()) {
+        document.getElementById('customerView').classList.add('hidden');
+        document.getElementById('dashboardView').classList.add('active');
+
+        const headers = {};
+        if (adminToken) headers['Authorization'] = 'Bearer ' + adminToken;
+        const chk = await fetch('/api/auth/check', { headers }).then(r => r.json()).catch(() => ({ authenticated: false }));
+        if (chk && chk.authenticated) {
+          await showDashShell();
+        } else {
+          showDashLogin();
+        }
+      } else {
+        document.getElementById('customerView').classList.remove('hidden');
+        document.getElementById('dashboardView').classList.remove('active');
+        MENU_DATA = await fetchMenuFromServer();
+        document.getElementById('statItemsCount').textContent = `${toFa(MENU_DATA.items.length)} آیتم کامل منو`;
+        document.getElementById('statCatsCount').textContent = `${toFa(MENU_DATA.categories.length)} لاین تخصصی`;
+        renderCategoryNav();
+        renderFeatured();
+        renderCustomerMenu();
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "platform": "node",
+  "app": "armacafe",
+  "port": 8080,
+  "build": {
+    "location": "iran"
+  },
+  "disks": [
+    {
+      "name": "arma-data",
+      "mountTo": "/data"
+    }
+  ]
+}
